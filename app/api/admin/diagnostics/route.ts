@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
+import { GA_ID } from "@/lib/ga";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,7 @@ export async function GET() {
     UPSTASH_REDIS_REST_TOKEN: mask(process.env.UPSTASH_REDIS_REST_TOKEN),
     KV_REST_API_URL: process.env.KV_REST_API_URL ? "presente" : "FALTA",
     KV_REST_API_TOKEN: process.env.KV_REST_API_TOKEN ? "presente" : "FALTA",
-    NEXT_PUBLIC_GA_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "FALTA",
+    GA_ID, // fijo en lib/ga.ts
     NEXTAUTH_URL: process.env.NEXTAUTH_URL || "FALTA",
     GROQ_API_KEY: mask(process.env.GROQ_API_KEY),
     ADMIN_EMAIL: process.env.ADMIN_EMAIL || "FALTA",

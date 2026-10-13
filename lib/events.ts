@@ -8,7 +8,25 @@ export type TrackedEvent =
   | "pdf_download"
   | "chatbot_conversation";
 
+// Nombre del evento en Google Analytics. El formulario va como generate_lead
+// (evento recomendado de GA para clientes potenciales): "form_submit" ya lo
+// manda la medición optimizada de GA por su cuenta en cualquier formulario.
+const GA_EVENT: Record<TrackedEvent, string> = {
+  whatsapp_click: "whatsapp_click",
+  form_submit: "generate_lead",
+  pdf_download: "pdf_download",
+  chatbot_conversation: "chatbot_conversation",
+};
+
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+  }
+}
+
 export function sendEvent(name: TrackedEvent) {
+  // transport beacon: llega aunque el clic abra WhatsApp o cambie de página.
+  window.gtag?.("event", GA_EVENT[name], { transport_type: "beacon" });
   fetch("/api/events", {
     method: "POST",
     headers: { "Content-Type": "application/json" },

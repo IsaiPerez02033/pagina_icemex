@@ -71,9 +71,11 @@ export default function PrivacidadPage() {
             contraseñas, datos bancarios o identificaciones oficiales.
           </p>
           <p style={{ marginBottom: 24 }}>
-            Para medir y mejorar el sitio usamos Vercel Analytics, Microsoft
-            Clarity (que utiliza cookies y graba de forma anónima la navegación
-            dentro del sitio) y estadísticas propias que guardan la página
+            Para medir y mejorar el sitio usamos Google Analytics (que utiliza
+            cookies para contar visitas y medir el resultado de nuestros
+            anuncios en Google Ads), Vercel Analytics, Microsoft Clarity (que
+            utiliza cookies y graba de forma anónima la navegación dentro del
+            sitio) y estadísticas propias que guardan la página
             visitada, el país, el tipo de dispositivo y un identificador
             irreversible derivado de tu dirección IP; la IP no se almacena.
             Estas estadísticas se eliminan automáticamente a los 35 días.

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
+import { GA_ID } from "@/lib/ga";
 
 
 const inter = Inter({
@@ -192,16 +193,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }}
           />
         )}
-        {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
-          <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}`} />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}',{send_page_view:true});`,
-              }}
-            />
-          </>
-        )}
+        <script
+          dangerouslySetInnerHTML={{
+            // gtag() se define y configura de inmediato (los eventos se encolan
+            // en dataLayer), pero gtag.js (~150 KB) se descarga hasta que la
+            // página terminó de cargar: no compite con el hero en celular.
+            // El panel /admin no se mide.
+            __html: `if(location.pathname.indexOf('/admin')!==0){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','${GA_ID}');(function(){function go(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';document.head.appendChild(s)}if(document.readyState==='complete')go();else addEventListener('load',function(){(window.requestIdleCallback||setTimeout)(go,{timeout:1500})})})()}`,
+          }}
+        />
       </head>
       <body>
 

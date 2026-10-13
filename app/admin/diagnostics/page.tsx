@@ -150,7 +150,7 @@ export default function DiagnosticsPage() {
         <ul style={{ color: "var(--text-muted)", fontSize: 13, lineHeight: 2, paddingLeft: 20 }}>
           <li><strong>Vercel Analytics:</strong> Necesitas VERCEL_API_TOKEN (crear en Settings → Tokens), VERCEL_PROJECT_ID y VERCEL_TEAM_ID en Vercel env vars.</li>
           <li><strong>Upstash KV:</strong> Necesitas KV_REST_API_URL y KV_REST_API_TOKEN. Se obtienen desde <a href="https://console.upstash.com" target="_blank" style={{color:"var(--accent-cyan)"}}>console.upstash.com</a> → tu base de datos → REST API.</li>
-          <li><strong>Google Analytics:</strong> NEXT_PUBLIC_GA_MEASUREMENT_ID debe ser G-54WW1EWMS7. Ya está configurado si aparece ✅.</li>
+          <li><strong>Google Analytics:</strong> el ID de medición está fijo en lib/ga.ts (G-HMWBPN526M, cuenta icemexjorobas@gmail.com).</li>
         </ul>
       </section>
     </div>
