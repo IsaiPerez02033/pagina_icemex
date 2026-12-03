@@ -4994,3 +4994,51 @@ html[data-theme="light"] .nov-btn-primary {
     transition: none;
   }
 }
+
+/* === NAVIDAD (temporal: solo 1 dic – 6 ene, ver lib/temporada.ts) === */
+.xmas-garland {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 18px;
+  right: 18px;
+  height: 48px;
+  pointer-events: none;
+  animation: xmas-in 0.9s ease-out both;
+}
+.xmas-garland svg {
+  display: block;
+  overflow: visible;
+}
+.xmas-glow {
+  mix-blend-mode: screen;
+}
+html[data-theme="light"] .xmas-glow {
+  mix-blend-mode: normal;
+  opacity: 0.7;
+}
+.xmas-glow-1 { animation: xmas-twinkle 7s ease-in-out infinite; }
+.xmas-glow-2 { animation: xmas-twinkle 9s ease-in-out 2.5s infinite; }
+.xmas-glow-3 { animation: xmas-twinkle 11s ease-in-out 5s infinite; }
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+@keyframes xmas-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .xmas-garland {
+    left: 12px;
+    right: 12px;
+    height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-garland,
+  .xmas-glow-1,
+  .xmas-glow-2,
+  .xmas-glow-3 {
+    animation: none;
+  }
+}

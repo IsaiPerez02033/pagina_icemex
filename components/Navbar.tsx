@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import IcemexLogo from "./IcemexLogo";
 import ThemeToggle from "./ThemeToggle";
+import GuirnaldaNavidad from "./GuirnaldaNavidad";
 const links = [
   ["/productos", "Productos"],
   ["/servicios", "Servicios"],
@@ -79,6 +80,7 @@ export default function Navbar() {
             Menú
           </button>
         </div>
+        <GuirnaldaNavidad />
       </header>
       <dialog
         id="mobile-menu"
