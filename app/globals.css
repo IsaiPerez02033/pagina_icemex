@@ -4692,10 +4692,13 @@ html[data-theme="light"] .svc-cta {
   font-size: 14px;
   line-height: 1.7;
 }
+/* Cinco productos (lib/destacados.ts): una fila de 5 en escritorio ancho,
+   pirámide 3 + 2 en laptop, 2 + 2 + 1 centrado en tableta y carrusel en
+   celular. Así ninguna tarjeta queda suelta a un lado. */
 .nov-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px 18px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px 16px;
 }
 /* Cada tarjeta ocupa 6 filas de la cuadrícula (foto, tipo, nombre, potencia,
    indicadores, botones) compartidas con sus vecinas: aunque un nombre ocupe
@@ -4870,10 +4873,53 @@ html[data-theme="light"] .svc-cta {
   background: rgba(var(--cyan-rgb), 0.85);
 }
 
-/* Laptop chica y tableta horizontal: 2 × 2. */
-@media (max-width: 1240px) {
-  .nov-grid {
+/* Fila de 5 (escritorio ancho): tarjetas más angostas, así que dos
+   indicadores en vez de tres y botones más compactos. */
+@media (min-width: 1360px) {
+  .nov-body {
+    padding: 20px 18px 22px;
+  }
+  .nov-body h3 {
+    font-size: clamp(20px, 1.45vw, 24px);
+  }
+  .nov-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nov-kpis div:nth-child(n + 3) {
+    display: none;
+  }
+  .nov-btn {
+    padding: 12px 14px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+}
+/* Laptop: pirámide 3 + 2 sobre una cuadrícula de 6 (cada tarjeta ocupa 2). */
+@media (min-width: 1100px) and (max-width: 1359px) {
+  .nov-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 22px 18px;
+  }
+  .nov-card {
+    grid-column: span 2;
+  }
+  .nov-card:nth-child(4) {
+    grid-column: 2 / span 2;
+  }
+  .nov-card:nth-child(5) {
+    grid-column: 4 / span 2;
+  }
+}
+/* Laptop chica y tableta horizontal: 2 + 2 y la quinta centrada. */
+@media (min-width: 861px) and (max-width: 1099px) {
+  .nov-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .nov-card {
+    grid-column: span 2;
+  }
+  .nov-card:nth-child(5) {
+    grid-column: 2 / span 2;
   }
   .nov-stage {
     height: 360px;
