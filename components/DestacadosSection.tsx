@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, FileDown } from "lucide-react";
 import { fichaHref, getFicha, kpiValue, type Ficha } from "@/lib/fichas";
 import { DESTACADOS } from "@/lib/destacados";
+import EsferasNavidad from "@/components/EsferasNavidad";
 
 /** Indicadores que no repiten la potencia ni el dato secundario de la tarjeta. */
 function highlights(f: Ficha) {
@@ -15,6 +16,7 @@ export default function DestacadosSection() {
 
   return (
     <section className="page-section nov-section" id="destacados" aria-labelledby="nov-title">
+      <EsferasNavidad />
       <div className="nov-wrap">
         <div className="nov-head">
           <div>

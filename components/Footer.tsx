@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import IcemexLogo from "@/components/IcemexLogo";
+import EscenaNavidad from "@/components/EscenaNavidad";
 
 const socialLinks = [
   {
@@ -74,13 +75,16 @@ const styles = `
 export default function Footer() {
   return (
     <footer
+      className="site-footer"
       style={{
+        position: "relative",
         background: "var(--bg-secondary)",
         borderTop: "1px solid rgba(var(--cyan-rgb), 0.08)",
         padding: "64px 32px 32px",
         marginTop: 80,
       }}
     >
+      <EscenaNavidad />
       <div
         style={{
           maxWidth: 1400,

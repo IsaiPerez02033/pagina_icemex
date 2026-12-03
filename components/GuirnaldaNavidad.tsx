@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { esTemporadaNavidad } from "@/lib/temporada";
+import { useNavidad } from "./useNavidad";
 
 /**
  * Guirnalda navideña que cuelga del borde inferior del menú: pino, focos de
@@ -119,14 +119,9 @@ function build(width: number) {
 }
 
 export default function GuirnaldaNavidad() {
-  const [activa, setActiva] = useState(false);
+  const activa = useNavidad();
   const [width, setWidth] = useState(0);
   const box = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const q = new URLSearchParams(window.location.search).get("navidad");
-    setActiva(q === "1" ? true : q === "0" ? false : esTemporadaNavidad());
-  }, []);
 
   useEffect(() => {
     const el = box.current;

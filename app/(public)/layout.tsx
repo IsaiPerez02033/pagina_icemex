@@ -6,6 +6,7 @@ import PageViewTracker from "@/components/PageViewTracker";
 
 const WhatsAppButton = dynamic(() => import("@/components/WhatsAppButton"));
 const ChatWidget = dynamic(() => import("@/components/ChatWidget"));
+const NieveNavidad = dynamic(() => import("@/components/NieveNavidad"));
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,6 +18,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <WhatsAppButton />
       <ChatWidget />
       <PageViewTracker />
+      <NieveNavidad />
     </GSAPProvider>
   );
 }

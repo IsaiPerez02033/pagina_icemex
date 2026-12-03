@@ -5042,3 +5042,104 @@ html[data-theme="light"] .xmas-glow {
     animation: none;
   }
 }
+
+/* Nieve */
+.xmas-snow {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 150;
+  pointer-events: none;
+  animation: xmas-in 2s ease-out both;
+}
+
+/* Esferas colgantes (Productos destacados) */
+.nov-section {
+  position: relative;
+}
+.xmas-baubles {
+  position: absolute;
+  top: 0;
+  right: max(40px, calc((100% - 1400px) / 2 + 40px));
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  pointer-events: none;
+}
+.xmas-bauble {
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 0;
+  animation: xmas-sway 6s ease-in-out infinite;
+}
+@keyframes xmas-sway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+/* Escena del footer: banco de nieve, muñeco, pinito y regalos */
+.site-footer:has(.xmas-scene) {
+  margin-top: 170px !important;
+}
+.xmas-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  pointer-events: none;
+}
+.xmas-drift {
+  position: absolute;
+  left: 0;
+  top: -14px;
+  width: 100%;
+  height: 30px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+}
+.xmas-figures {
+  position: absolute;
+  bottom: -10px;
+  right: max(32px, calc((100% - 1400px) / 2 + 32px));
+  display: flex;
+  align-items: flex-end;
+}
+.xmas-tree { width: 104px; height: 156px; display: block; }
+.xmas-gifts { width: 74px; height: 42px; display: block; margin: 0 4px 0 -18px; }
+.xmas-snowman { width: 128px; height: 155px; display: block; }
+.xmas-greet {
+  position: absolute;
+  bottom: 30px;
+  left: max(32px, calc((100% - 1400px) / 2 + 32px));
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(var(--text-rgb), 0.72);
+}
+@media (max-width: 640px) {
+  .site-footer:has(.xmas-scene) {
+    margin-top: 130px !important;
+  }
+  .xmas-figures { right: 16px; }
+  .xmas-tree { width: 66px; height: 99px; }
+  .xmas-gifts { width: 44px; height: 26px; margin: 0 2px 0 -12px; }
+  .xmas-snowman { width: 80px; height: 97px; }
+  .xmas-greet {
+    left: 16px;
+    bottom: 26px;
+    max-width: 40%;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    line-height: 1.6;
+  }
+  .xmas-baubles { right: 16px; gap: 8px; transform: scale(0.8); transform-origin: top right; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-snow,
+  .xmas-bauble,
+  .xmas-tree .xmas-glow-2 {
+    animation: none;
+  }
+}
