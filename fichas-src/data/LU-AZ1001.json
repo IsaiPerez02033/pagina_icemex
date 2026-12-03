@@ -1,0 +1,82 @@
+{
+ "pdf": "original",
+ "model": "AUREA",
+ "kind": "Luminaria peatonal de identidad con corte láser",
+ "power": "3.00 m",
+ "variant": "Diseño de identidad",
+ "badge": "Diseño de identidad",
+ "hero": "p2_x56",
+ "photo2": "p1_x21",
+ "kpis": [
+  {"v": "3.00", "u": "m", "l": "Altura total"},
+  {"v": "6\"", "u": "CED 30", "l": "Tubo de acero"},
+  {"v": "4", "u": "ventanas", "l": "De 0.55 m con difusor"},
+  {"v": "22", "u": "calados", "l": "Símbolos en corte láser"}
+ ],
+ "kpis2": [
+  {"v": "3.00", "u": "m", "l": "Altura total"},
+  {"v": "6\"", "u": "CED 30", "l": "Tubo de acero"},
+  {"v": "4", "u": "ventanas", "l": "De 0.55 m con difusor"},
+  {"v": "22", "u": "calados", "l": "Símbolos en corte láser"},
+  {"v": "0.20", "u": "m", "l": "Banda con glifo de la hormiga"},
+  {"v": "28", "u": "cm", "l": "Placa base cuadrada"}
+ ],
+ "description": [
+  "AUREA es una luminaria peatonal de identidad para la Alcaldía Azcapotzalco: un poste de tubo de acero de 6\" y 3.00 m de alto, con remate en bisel a 45° y cuatro ventanas de 0.55 m, dos al frente y dos atrás, con difusor cilíndrico de policarbonato neblinado.",
+  "El tubo lleva 22 símbolos calados en corte láser: el glifo de la hormiga en la banda central, columnas de lazos al frente y atrás, y en los costados el logo de la alcaldía con pelota, flor, zigzag, corazón y espiga. De noche, las ventanas encendidas marcan el corredor con la identidad de la alcaldía."
+ ],
+ "features": [
+  {"img": "p2_x38", "t": "Ventanas con difusor", "d": "Cuatro ventanas de 0.15 × 0.55 m con policarbonato neblinado."},
+  {"img": "p2_x43", "t": "Glifo de la hormiga", "d": "Banda de 0.20 m con el glifo calado, al frente y atrás."},
+  {"img": "p2_x45", "t": "Identidad en los costados", "d": "Logo de la alcaldía y cinco símbolos calados en cada lado."},
+  {"img": "p2_x47", "t": "Columna de lazos", "d": "Cuatro lazos calados al frente y cuatro atrás."}
+ ],
+ "advantages": [
+  {"t": "Identidad de la alcaldía", "d": "El glifo y los símbolos de Azcapotzalco quedan integrados al alumbrado."},
+  {"t": "Presencia día y noche", "d": "Rojo óxido de día; ventanas encendidas y siluetas caladas de noche."},
+  {"t": "Corte láser de precisión", "d": "Calados radiales en el tubo, con archivos STEP, IGES y DXF listos."},
+  {"t": "Personalizable", "d": "Símbolos, textos y color adaptables a cada alcaldía o municipio."}
+ ],
+ "applications": ["Corredores peatonales", "Plazas y parques", "Banquetas de avenidas", "Espacios cívicos"],
+ "warranty": [],
+ "certs": [],
+ "temps": [],
+ "specs": [
+  {"name": "Poste", "rows": [
+   ["Altura total", "3.00 m"],
+   ["Tubo", "Acero 6\" CED 30 (Ø ext. 168 mm)"],
+   ["Remate", "Bisel a 45° con tapa de aluminio fundido"],
+   ["Color", "Rojo óxido"],
+   ["Acabado", "Pintura electrostática"]
+  ]},
+  {"name": "Cimentación", "rows": [
+   ["Placa base", "Acero 28 × 28 cm, 3/8\""],
+   ["Anclas", "60 cm, galvanizadas por inmersión en caliente"],
+   ["Dado", "Concreto f'c 200 kg/cm²"]
+  ]},
+  {"name": "Ventanas y difusor", "rows": [
+   ["Ventanas", "4: dos al frente y dos atrás"],
+   ["Medida", "0.15 × 0.55 m c/u"],
+   ["Banda central", "0.20 m"],
+   ["Difusor", "Policarbonato neblinado, cilíndrico"]
+  ]},
+  {"name": "Identidad en corte láser", "rows": [
+   ["Calados", "22 símbolos, corte láser en tubo"],
+   ["Banda", "Glifo de la hormiga (frente y atrás)"],
+   ["Frente y atrás", "4 lazos por cara"],
+   ["Costados", "Logo, pelota, flor, zigzag, corazón y espiga"]
+  ]}
+ ],
+ "dims": {
+  "img": "p3_x93",
+  "mode": "raw",
+  "rows": [
+   ["Altura total", "3,000 mm"],
+   ["Diámetro exterior", "168 mm"],
+   ["Ventanas", "150 × 550 mm"],
+   ["Banda central", "200 mm"],
+   ["Placa base", "280 × 280 mm"]
+  ]
+ },
+ "mount": "Placa base de acero de 28 × 28 cm y 3/8\" sobre dado de concreto f'c 200 kg/cm², con anclas de 60 cm galvanizadas por inmersión en caliente."
+}

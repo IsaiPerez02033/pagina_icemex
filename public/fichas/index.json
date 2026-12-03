@@ -697,6 +697,13 @@
   "texto": "tele gestión telegestión luminaria led alumbrado público serie ic-21v-ic 100 w 150 w 200 w 36,000 lm 180 lm/w control remoto 4g 2.4g base nema controlador zhaga dali 0-10 v fotocelda sensor radar plataforma en la nube ip65 municipios vialidades avenidas zonas rurales parques industriales ic-21v-ic-0100 ic-21v-ic-0150 ic-21v-ic-0200"
  },
  {
+  "codigo": "LU-AZ1001",
+  "nombre": "Luminaria Peatonal AUREA",
+  "archivo": "LU-AZ1001.pdf",
+  "paginas": [],
+  "texto": "aurea luminaria peatonal de identidad con corte láser poste de 3.00 m tubo de acero de 6\" ced 30 22 calados símbolos glifo de la hormiga alcaldía azcapotzalco ventanas con difusor policarbonato neblinado bisel 45° rojo óxido personalizable alcaldías municipios corredores peatonales plazas y parques banquetas de avenidas espacios cívicos lu-az1001"
+ },
+ {
   "codigo": "LU-DO1003",
   "nombre": "Poste D-P",
   "archivo": "LU-DO1003.pdf",

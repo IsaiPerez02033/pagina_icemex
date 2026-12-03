@@ -6,4 +6,4 @@
  * código debe tener su ficha en fichas-src/data/ y estar en
  * lib/fichas-data.json (scripts/build-fichas.py).
  */
-export const DESTACADOS = ["IC-21V-IC", "LU-PI1001", "IC-PR80", "LU-BT1001"];
+export const DESTACADOS = ["LU-AZ1001", "IC-21V-IC", "LU-PI1001", "IC-PR80"];
