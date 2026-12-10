@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { buildWhatsAppUrlProyectos } from "@/lib/whatsapp";
+import { buildWhatsAppUrlProyectos, buildWhatsAppUrlVentas } from "@/lib/whatsapp";
 import { saveLead, sendEvent } from "@/lib/events";
 
 export default function ContactSection() {
@@ -204,7 +204,23 @@ export default function ContactSection() {
               >
                 WhatsApp
               </p>
-              <p style={{ color: "var(--text-primary)" }}>+52 55 6544 8428</p>
+              <div style={{ display: "grid", gap: 4 }}>
+                {[
+                  { num: "+52 55 6544 8428", label: "Ventas", href: buildWhatsAppUrlVentas() },
+                  { num: "+52 55 7514 9833", label: "Proyectos", href: buildWhatsAppUrlProyectos() },
+                ].map((w) => (
+                  <a
+                    key={w.num}
+                    href={w.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--text-primary)", display: "flex", alignItems: "baseline", gap: 10 }}
+                  >
+                    {w.num}
+                    <span style={{ fontSize: 12, color: "var(--text-muted)" }}>{w.label}</span>
+                  </a>
+                ))}
+              </div>
             </div>
             <div>
               <p
