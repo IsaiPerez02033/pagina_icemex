@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import dynamic from "next/dynamic";
 import PageViewTracker from "@/components/PageViewTracker";
+import WhatsAppTurno from "@/components/WhatsAppTurno";
 
 const WhatsAppButton = dynamic(() => import("@/components/WhatsAppButton"));
 const ChatWidget = dynamic(() => import("@/components/ChatWidget"));
@@ -18,6 +19,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
       <WhatsAppButton />
       <ChatWidget />
       <PageViewTracker />
+      <WhatsAppTurno />
       <NieveNavidad />
     </GSAPProvider>
   );
