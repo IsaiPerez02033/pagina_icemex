@@ -11,7 +11,7 @@ import {
 import { buildWhatsAppUrlProyectos } from "@/lib/whatsapp";
 import { fichaForProduct, ownFicha, standaloneFichas, type Ficha } from "@/lib/fichas";
 import FichaPage, { FichaDownload } from "@/components/FichaPage";
-import { seoDescription, seoKeywords, seoTitle } from "@/lib/seo";
+import { clipDescription, og, seoDescription, seoKeywords, seoTitle } from "@/lib/seo";
 
 const standalone = (code: string) =>
   standaloneFichas.find((f) => f.code === code);
@@ -37,14 +37,14 @@ function fichaMetadata(
     title,
     description,
     keywords: seoKeywords(f, name, code, line, tags),
-    openGraph: {
+    openGraph: og(`/producto/${code}`, {
       title: `${title} · ICEMEX`,
       description,
       images: [
         { url: f.image.src, width: f.image.width, height: f.image.height, alt: name },
         { url: f.cover.src, width: f.cover.width, height: f.cover.height },
       ],
-    },
+    }),
     alternates: { canonical: `https://icemex.mx/producto/${code}` },
   };
 }
@@ -67,10 +67,12 @@ export async function generateMetadata({
 
   // El template del layout ya agrega " · ICEMEX".
   const title = `${p.name} (${p.code}) — ${lineNames[p.line]}`;
-  const description = `${p.tagline}. ${p.description.slice(0, 140)}. ${p.specs
-    .slice(0, 3)
-    .map((s) => `${s.label}: ${s.value}`)
-    .join(" | ")}`;
+  const description = clipDescription(
+    `${p.name} (${p.code}): ${p.tagline}. ${p.specs
+      .slice(0, 3)
+      .map((s) => `${s.label}: ${s.value}`)
+      .join(" · ")}`
+  );
 
   return {
     title,
@@ -84,13 +86,13 @@ export async function generateMetadata({
       "precio",
       "ficha técnica",
     ],
-    openGraph: {
+    openGraph: og(`/producto/${p.code}`, {
       title: `${p.name} · ${lineNames[p.line]}`,
       description: p.tagline,
       ...(ficha && {
         images: [{ url: ficha.cover.src, width: ficha.cover.width, height: ficha.cover.height }],
       }),
-    },
+    }),
     alternates: { canonical: `https://icemex.mx/producto/${p.code}` },
   };
 }
@@ -165,7 +167,7 @@ export default async function ProductoPage({
                   Inicio
                 </Link>
               </li>
-              <span style={{ color: "var(--accent-cyan)" }}>/</span>
+              <span style={{ color: "var(--accent)" }}>/</span>
               <li>
                 <Link
                   href="/productos"
@@ -174,7 +176,7 @@ export default async function ProductoPage({
                   Productos
                 </Link>
               </li>
-              <span style={{ color: "var(--accent-cyan)" }}>/</span>
+              <span style={{ color: "var(--accent)" }}>/</span>
               <li>
                 <Link
                   href={`/productos?linea=${p.line}`}
@@ -183,8 +185,8 @@ export default async function ProductoPage({
                   {lineNames[p.line]}
                 </Link>
               </li>
-              <span style={{ color: "var(--accent-cyan)" }}>/</span>
-              <li style={{ color: "var(--accent-cyan)" }}>{p.name}</li>
+              <span style={{ color: "var(--accent)" }}>/</span>
+              <li style={{ color: "var(--accent-text)" }}>{p.name}</li>
             </ol>
           </nav>
 
@@ -227,9 +229,10 @@ export default async function ProductoPage({
           <div style={{ marginBottom: 56 }}>
             <p
               style={{
-                color: "var(--accent-cyan)",
+                color: "var(--accent-text)",
                 fontSize: 12,
-                letterSpacing: "0.32em",
+                letterSpacing: "0.2em",
+                fontWeight: 700,
                 textTransform: "uppercase",
                 marginBottom: 12,
               }}
@@ -237,13 +240,8 @@ export default async function ProductoPage({
               {p.code} · {lineNames[p.line]}
             </p>
             <h1
-              style={{
-                fontSize: "clamp(32px, 5vw, 56px)",
+              className="t-display t-page" style={{
                 color: "var(--text-primary)",
-                fontWeight: 300,
-                letterSpacing: "0.04em",
-                textTransform: "none",
-                lineHeight: 1.1,
                 marginBottom: 16,
               }}
             >
@@ -251,7 +249,7 @@ export default async function ProductoPage({
             </h1>
             <p
               style={{
-                color: "var(--accent-cyan)",
+                color: "var(--accent-text)",
                 fontSize: 17,
                 letterSpacing: "0.02em",
                 maxWidth: 640,
@@ -272,11 +270,9 @@ export default async function ProductoPage({
             <div>
               <section style={{ marginBottom: 64 }}>
                 <h2
-                  style={{
+                  className="t-sub" style={{
                     color: "var(--text-primary)",
-                    fontSize: 20,
-                    fontWeight: 500,
-                    letterSpacing: "0.06em",
+                    fontSize: 17,
                     marginBottom: 16,
                   }}
                 >
@@ -295,11 +291,9 @@ export default async function ProductoPage({
 
               <section style={{ marginBottom: 64 }}>
                 <h2
-                  style={{
+                  className="t-sub" style={{
                     color: "var(--text-primary)",
-                    fontSize: 20,
-                    fontWeight: 500,
-                    letterSpacing: "0.06em",
+                    fontSize: 17,
                     marginBottom: 16,
                   }}
                 >
@@ -312,7 +306,7 @@ export default async function ProductoPage({
                     gap: "14px 24px",
                     padding: 28,
                     background: "rgba(var(--card-rgb), 0.5)",
-                    border: "1px solid rgba(var(--cyan-rgb), 0.12)",
+                    border: "1px solid rgba(var(--line-rgb), 0.12)",
                     borderRadius: 18,
                   }}
                 >
@@ -345,11 +339,9 @@ export default async function ProductoPage({
               {p.features.length > 0 && (
                 <section style={{ marginBottom: 64 }}>
                   <h2
-                    style={{
+                    className="t-sub" style={{
                       color: "var(--text-primary)",
-                      fontSize: 20,
-                      fontWeight: 500,
-                      letterSpacing: "0.06em",
+                      fontSize: 17,
                       marginBottom: 16,
                     }}
                   >
@@ -368,7 +360,7 @@ export default async function ProductoPage({
                           alignItems: "baseline",
                         }}
                       >
-                        <span style={{ color: "var(--accent-cyan)", flexShrink: 0 }}>▸</span>
+                        <span style={{ color: "var(--accent)", flexShrink: 0 }}>▸</span>
                         {f}
                       </li>
                     ))}
@@ -378,11 +370,9 @@ export default async function ProductoPage({
 
               <section style={{ marginBottom: 64 }}>
                 <h2
-                  style={{
+                  className="t-sub" style={{
                     color: "var(--text-primary)",
-                    fontSize: 20,
-                    fontWeight: 500,
-                    letterSpacing: "0.06em",
+                    fontSize: 17,
                     marginBottom: 16,
                   }}
                 >
@@ -395,8 +385,8 @@ export default async function ProductoPage({
                       style={{
                         fontSize: 12,
                         color: "var(--text-primary)",
-                        background: "rgba(var(--cyan-rgb), 0.08)",
-                        border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+                        background: "rgba(var(--accent-rgb), 0.08)",
+                        border: "1px solid rgba(var(--line-rgb), 0.15)",
                         borderRadius: 999,
                         padding: "6px 16px",
                         letterSpacing: "0.04em",
@@ -418,7 +408,7 @@ export default async function ProductoPage({
                   top: 120,
                   padding: 36,
                   background: "rgba(var(--card-rgb), 0.6)",
-                  border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+                  border: "1px solid rgba(var(--line-rgb), 0.15)",
                   borderRadius: 22,
                   display: "flex",
                   flexDirection: "column",
@@ -444,8 +434,8 @@ export default async function ProductoPage({
                         key={t}
                         style={{
                           fontSize: 11,
-                          color: "var(--accent-cyan)",
-                          border: "1px solid rgba(var(--cyan-rgb), 0.2)",
+                          color: "var(--accent-text)",
+                          border: "1px solid rgba(var(--line-rgb), 0.2)",
                           borderRadius: 999,
                           padding: "4px 12px",
                           letterSpacing: "0.06em",
@@ -478,7 +468,7 @@ export default async function ProductoPage({
                           style={{
                             fontSize: 11,
                             color: "var(--text-primary)",
-                            border: "1px solid rgba(var(--cyan-rgb), 0.1)",
+                            border: "1px solid rgba(var(--line-rgb), 0.1)",
                             borderRadius: 999,
                             padding: "4px 12px",
                             letterSpacing: "0.04em",
@@ -505,7 +495,7 @@ export default async function ProductoPage({
                     >
                       Garantía
                     </span>
-                    <span style={{ color: "var(--accent-cyan)", fontSize: 14, letterSpacing: "0.04em" }}>
+                    <span style={{ color: "var(--accent-text)", fontSize: 14, letterSpacing: "0.04em" }}>
                       {p.warranty}
                     </span>
                   </div>

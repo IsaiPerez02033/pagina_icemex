@@ -4,6 +4,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { HeroCopy } from "@/components/HeroStatic";
+import Franjas from "@/components/Franjas";
 
 const STEPS = ["Poste", "Brazo", "Luminaria", "Encendido"];
 const STOPS = [0.27, 0.51, 0.75, 0.98];
@@ -212,7 +213,7 @@ function Assembly({
     }
     if (lens.current) {
       lens.current.emissiveIntensity = power * 2.5;
-      lens.current.color.set(light ? "#d8e2e7" : "#b9c7d0");
+      lens.current.color.set(light ? "#e1e1df" : "#c5c5c3");
     }
     if (leds.current) leds.current.emissiveIntensity = power * 5;
     if (lamp.current) lamp.current.intensity = power * (light ? 22 : 38);
@@ -226,13 +227,13 @@ function Assembly({
     camera.lookAt(lookAt);
   });
 
-  const metal = light ? "#677786" : "#afbecb";
+  const metal = light ? "#757573" : "#bcbcba";
   return (
     <>
       <hemisphereLight
         args={[
-          light ? "#ffffff" : "#bdd7f6",
-          light ? "#8d9298" : "#303e52",
+          light ? "#ffffff" : "#d4d4d2",
+          light ? "#929290" : "#3d3d3b",
           1.5,
         ]}
       />
@@ -240,21 +241,21 @@ function Assembly({
       <directionalLight
         position={[-4, 4, -3]}
         intensity={4}
-        color={light ? "#dcecf7" : "#8ebfe7"}
+        color={light ? "#e9e9e7" : "#f3ead8"}
       />
       <directionalLight position={[4, 2, -4]} intensity={2} color="#ffffff" />
       <group ref={model}>
         <mesh position={[0, 0.015, 0]}>
           <cylinderGeometry args={[2.6, 2.6, 0.055, mobile ? 48 : 80]} />
           <meshStandardMaterial
-            color={light ? "#cbd4dc" : "#17222d"}
+            color={light ? "#d3d3d1" : "#21211f"}
             metalness={0.25}
             roughness={0.65}
           />
         </mesh>
         <mesh position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]}>
           <ringGeometry args={[2.35, 2.36, 64]} />
-          <meshBasicMaterial color={light ? "#9aaab8" : "#3a5266"} />
+          <meshBasicMaterial color={light ? "#a8a8a6" : "#4e4e4c"} />
         </mesh>
         <mesh position={[0, 0.13, 0]}>
           <boxGeometry args={[0.55, 0.15, 0.55]} />
@@ -296,7 +297,7 @@ function Assembly({
           <mesh position={[0, 0.52, 0.109]}>
             <boxGeometry args={[0.075, 0.25, 0.009]} />
             <meshStandardMaterial
-              color={light ? "#465562" : "#667b8e"}
+              color={light ? "#535351" : "#787876"}
               metalness={0.5}
               roughness={0.4}
             />
@@ -323,7 +324,7 @@ function Assembly({
         <group ref={head} visible={false}>
           <mesh geometry={housing}>
             <meshStandardMaterial
-              color={light ? "#425362" : "#8a9aa8"}
+              color={light ? "#51514f" : "#989896"}
               metalness={0.7}
               roughness={0.28}
             />
@@ -342,7 +343,7 @@ function Assembly({
             <boxGeometry args={[0.72, 0.035, 0.275]} />
             <meshStandardMaterial
               ref={lens}
-              color="#d8e2e7"
+              color="#e1e1df"
               emissive="#fff0cf"
               emissiveIntensity={0}
               metalness={0.1}
@@ -418,6 +419,7 @@ export default function HeroScene() {
   }
   return (
     <div ref={root} className="assembly-hero">
+      <Franjas className="hero-franjas" />
       <HeroCopy />
       <div
         className="assembly-viewport"

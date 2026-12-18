@@ -3,21 +3,23 @@ import Link from "next/link";
 import { products, lineNames } from "@/lib/products";
 import LeadMagnetForm from "@/components/LeadMagnetForm";
 import { cameraCatalog, catalog } from "@/lib/fichas";
+import { og } from "@/lib/seo";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://icemex.mx/catalogo" },
   title: "Catálogo PDF 2026",
   description:
-    `Descarga gratis el catálogo oficial ICEMEX 2026: ${catalog.pages} páginas con fichas técnicas de luminarias LED, postes, reflectores, iluminación solar, herrajes y material eléctrico, y el catálogo de cámaras de seguridad Wi-Fi.`,
+    `Descarga gratis el catálogo ICEMEX 2026: ${catalog.pages} páginas de fichas técnicas de luminarias LED, postes, reflectores y solar, más el de cámaras Wi-Fi.`,
   keywords: [
     "catálogo iluminación", "fichas técnicas LED", "catálogo postes", "catálogo ICEMEX", "descargar catálogo iluminación", "especificaciones luminarias", "PDF iluminación pública",
     "catálogo cámaras de seguridad", "catálogo videovigilancia PDF", "fichas técnicas cámaras Wi-Fi",
   ],
-  openGraph: {
+  openGraph: og("/catalogo", {
     title: "Catálogo PDF 2026 · ICEMEX",
     description:
       `${catalog.pages} páginas con fichas técnicas de alumbrado público, iluminación solar, postes, reflectores, luminarios comerciales y herrajes. Descarga gratuita.`,
-  },
+    images: [{ url: catalog.cover.src, width: catalog.cover.width, height: catalog.cover.height, alt: "Portada del catálogo ICEMEX 2026" }],
+  }),
 };
 
 const lineCounts = Object.entries(
@@ -65,9 +67,10 @@ export default function CatalogoPage() {
           <div>
             <p
               style={{
-                color: "var(--accent-cyan)",
+                color: "var(--accent-text)",
                 fontSize: 12,
-                letterSpacing: "0.32em",
+                letterSpacing: "0.2em",
+                fontWeight: 700,
                 textTransform: "uppercase",
                 marginBottom: 18,
               }}
@@ -75,19 +78,14 @@ export default function CatalogoPage() {
               Catálogo oficial 2026
             </p>
             <h1
-              style={{
-                fontSize: "clamp(36px, 5vw, 68px)",
+              className="t-display t-page" style={{
                 color: "var(--text-primary)",
-                fontWeight: 300,
-                letterSpacing: "0.06em",
-                lineHeight: 1.05,
                 marginBottom: 24,
-                textTransform: "uppercase",
               }}
             >
               {catalog.pages} páginas
               <br />
-              <span style={{ color: "var(--accent-cyan)" }}>
+              <span style={{ color: "var(--accent)" }}>
                 de fichas técnicas
               </span>
             </h1>
@@ -120,7 +118,7 @@ export default function CatalogoPage() {
                 maxWidth: 360,
                 height: "auto",
                 borderRadius: 12,
-                border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+                border: "1px solid rgba(var(--line-rgb), 0.15)",
                 boxShadow: "0 30px 80px rgba(0, 0, 0, 0.35)",
               }}
             />
@@ -139,9 +137,9 @@ export default function CatalogoPage() {
               }}
             >
               <span>{catalog.pages} páginas</span>
-              <span style={{ color: "rgba(var(--cyan-rgb), 0.4)" }}>·</span>
+              <span style={{ color: "rgba(var(--accent-rgb), 0.4)" }}>·</span>
               <span>PDF · {catalog.mb} MB</span>
-              <span style={{ color: "rgba(var(--cyan-rgb), 0.4)" }}>·</span>
+              <span style={{ color: "rgba(var(--accent-rgb), 0.4)" }}>·</span>
               <span>Edición 2026</span>
             </div>
           </div>
@@ -165,9 +163,10 @@ export default function CatalogoPage() {
         <section style={{ marginBottom: 80 }}>
           <p
             style={{
-              color: "var(--accent-cyan)",
+              color: "var(--accent-text)",
               fontSize: 12,
-              letterSpacing: "0.32em",
+              letterSpacing: "0.2em",
+              fontWeight: 700,
               textTransform: "uppercase",
               marginBottom: 24,
             }}
@@ -188,7 +187,7 @@ export default function CatalogoPage() {
                 style={{
                   padding: 24,
                   background: "rgba(var(--card-rgb), 0.5)",
-                  border: "1px solid rgba(var(--cyan-rgb), 0.08)",
+                  border: "1px solid rgba(var(--line-rgb), 0.08)",
                   borderRadius: 18,
                 }}
               >
@@ -204,12 +203,9 @@ export default function CatalogoPage() {
                   Línea {line}
                 </p>
                 <h3
-                  style={{
+                  className="t-sub" style={{
                     color: "var(--text-primary)",
-                    fontSize: 18,
-                    fontWeight: 400,
-                    letterSpacing: "0.02em",
-                    textTransform: "none",
+                    fontSize: 16,
                   }}
                 >
                   {lineNames[line as keyof typeof lineNames]}
@@ -225,8 +221,8 @@ export default function CatalogoPage() {
             display: "grid",
             gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
             gap: 1,
-            background: "rgba(var(--cyan-rgb), 0.1)",
-            border: "1px solid rgba(var(--cyan-rgb), 0.1)",
+            background: "rgba(var(--accent-rgb), 0.1)",
+            border: "1px solid rgba(var(--line-rgb), 0.1)",
             borderRadius: 22,
             overflow: "hidden",
           }}
@@ -247,14 +243,7 @@ export default function CatalogoPage() {
                 gap: 8,
               }}
             >
-              <span
-                style={{
-                  color: "var(--text-primary)",
-                  fontSize: 36,
-                  fontWeight: 300,
-                  letterSpacing: "0.04em",
-                }}
-              >
+              <span className="t-num" style={{ fontSize: 30 }}>
                 {s.n}
               </span>
               <span
@@ -287,9 +276,10 @@ export default function CatalogoPage() {
           <div>
             <p
               style={{
-                color: "var(--accent-cyan)",
+                color: "var(--accent-text)",
                 fontSize: 12,
-                letterSpacing: "0.32em",
+                letterSpacing: "0.2em",
+                fontWeight: 700,
                 textTransform: "uppercase",
                 marginBottom: 18,
               }}
@@ -297,19 +287,14 @@ export default function CatalogoPage() {
               Catálogo de videovigilancia 2026
             </p>
             <h2
-              style={{
-                fontSize: "clamp(30px, 4vw, 52px)",
+              className="t-display" style={{
                 color: "var(--text-primary)",
-                fontWeight: 300,
-                letterSpacing: "0.06em",
-                lineHeight: 1.05,
                 marginBottom: 24,
-                textTransform: "uppercase",
               }}
             >
               Cámaras
               <br />
-              <span style={{ color: "var(--accent-cyan)" }}>de seguridad</span>
+              <span style={{ color: "var(--accent)" }}>de seguridad</span>
             </h2>
             <p
               style={{
@@ -340,7 +325,7 @@ export default function CatalogoPage() {
                 maxWidth: 360,
                 height: "auto",
                 borderRadius: 12,
-                border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+                border: "1px solid rgba(var(--line-rgb), 0.15)",
                 boxShadow: "0 30px 80px rgba(0, 0, 0, 0.35)",
               }}
             />
@@ -357,10 +342,10 @@ export default function CatalogoPage() {
               }}
             >
               <span>{cameraCatalog.pages} páginas</span>
-              <span style={{ color: "rgba(var(--cyan-rgb), 0.4)" }}>·</span>
+              <span style={{ color: "rgba(var(--accent-rgb), 0.4)" }}>·</span>
               <span>PDF · {cameraCatalog.mb} MB</span>
-              <span style={{ color: "rgba(var(--cyan-rgb), 0.4)" }}>·</span>
-              <Link href="/productos?linea=CV" style={{ color: "var(--accent-cyan)" }}>
+              <span style={{ color: "rgba(var(--accent-rgb), 0.4)" }}>·</span>
+              <Link href="/productos?linea=CV" style={{ color: "var(--accent-text)" }}>
                 Ver las cámaras →
               </Link>
             </div>

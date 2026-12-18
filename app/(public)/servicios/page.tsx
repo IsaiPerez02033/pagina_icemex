@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -26,22 +27,23 @@ import { HiabTruck, LuxStudy, SurveyOverlay } from "@/components/ServiceArt";
 import { getFicha } from "@/lib/fichas";
 import { projects } from "@/lib/projects";
 import { buildWhatsAppUrlProyectos } from "@/lib/whatsapp";
+import Franjas from "@/components/Franjas";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://icemex.mx/servicios" },
-  title: "Servicios",
+  title: "Instalación y mantenimiento de alumbrado público",
   description:
-    "Asesoría luminotécnica, levantamiento de obra, suministro directo de fábrica, instalación con grúa HIAB propia, mantenimiento preventivo/correctivo e instalación de cámaras de seguridad (CCTV / videovigilancia). Proveedor integral de iluminación y seguridad para vialidades, parques, naves industriales, comercios y residencias en México.",
+    "Asesoría luminotécnica, suministro de fábrica, instalación con grúa HIAB propia, mantenimiento e instalación de cámaras de seguridad en México.",
   keywords: [
     "asesoría luminotécnica", "instalación de postes", "grúa HIAB", "mantenimiento de alumbrado", "suministro eléctrico", "levantamiento de obra", "iluminación México", "proveedor integral iluminación",
     "cámaras de seguridad", "instalación de cámaras", "venta de cámaras", "cámaras de vigilancia", "CCTV", "videovigilancia", "sistemas de seguridad", "cámaras IP", "seguridad",
   ],
-  openGraph: {
+  openGraph: og("/servicios", {
     title: "Servicios · ICEMEX — Iluminación, instalación y cámaras de seguridad",
     description:
       "Más que un proveedor: asesoría luminotécnica, levantamiento en sitio, suministro, instalación con grúa HIAB propia, mantenimiento preventivo e instalación de cámaras de seguridad (CCTV). Todo el ciclo en un solo equipo.",
     images: [{ url: "/proyectos/vialidad-parque.jpg", width: 1280, height: 960 }],
-  },
+  }),
 };
 
 // Los logos traen mucho margen blanco: "cover" recorta ese margen y "contain"
@@ -70,12 +72,12 @@ function CameraPanel() {
       <svg className="svc-cams-fov" viewBox="0 0 480 480" aria-hidden="true">
         <defs>
           <linearGradient id="fov" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#00d4ff" stopOpacity=".35" />
-            <stop offset="1" stopColor="#00d4ff" stopOpacity="0" />
+            <stop offset="0" stopColor="#fed253" stopOpacity=".35" />
+            <stop offset="1" stopColor="#fed253" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d="M240 220 L60 480 H420 Z" fill="url(#fov)" />
-        <path d="M240 220 L60 480 M240 220 L420 480" stroke="#00d4ff" strokeOpacity=".5" strokeDasharray="6 8" />
+        <path d="M240 220 L60 480 M240 220 L420 480" stroke="#fed253" strokeOpacity=".5" strokeDasharray="6 8" />
       </svg>
       {cams.map((f, i) => (
         // eslint-disable-next-line @next/next/no-img-element
@@ -446,6 +448,7 @@ export default function ServiciosPage() {
 
         {/* CTA final */}
         <section className="svc-cta">
+          <Franjas />
           <Photo src="/proyectos/vialidad-parque.jpg" alt="" sizes="100vw" />
           <div>
             <h2>

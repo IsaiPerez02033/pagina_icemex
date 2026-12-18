@@ -19,21 +19,23 @@ import IcemexLogo from "@/components/IcemexLogo";
 import { catalog, fichas, getFicha, lineShowcase } from "@/lib/fichas";
 import { lineNames } from "@/lib/products";
 import { projects } from "@/lib/projects";
+import { og } from "@/lib/seo";
+import Franjas from "@/components/Franjas";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://icemex.mx/nosotros" },
-  title: "Nosotros",
+  title: "Nosotros: 20 años fabricando postes y luminarias",
   description:
-    "ICEMEX S.A. de C.V. — Empresa mexicana con más de 20 años fabricando y distribuyendo luminarias LED, postes, herrajes y material eléctrico. Historia, misión, visión, valores y certificaciones ISO 9001, 14001, 45001, NOM-013-ENER.",
+    "Empresa mexicana con más de 20 años fabricando y distribuyendo luminarias LED, postes, herrajes y material eléctrico. Certificada ISO 9001, 14001 y 45001.",
   keywords: [
     "ICEMEX historia", "empresa de iluminación México", "fabricante de postes", "certificaciones ISO", "NOM-013-ENER", "material eléctrico México",
   ],
-  openGraph: {
+  openGraph: og("/nosotros", {
     title: "Nosotros · ICEMEX — 20+ años iluminando México",
     description:
       "Más de 20 años fabricando, distribuyendo y comercializando material eléctrico, herrajes y luminarias LED en México. Certificados ISO 9001, 14001, 45001.",
     images: [{ url: "/proyectos/andador-gam.jpg", width: 960, height: 1280 }],
-  },
+  }),
 };
 
 const lines = lineShowcase();
@@ -262,7 +264,7 @@ export default function NosotrosPage() {
               <IcemexLogo fill sizes="420px" style={{ objectFit: "contain" }} />
             </div>
           </div>
-          <p>Iluminamos tus sueños · Materializamos tus ideas</p>
+          <p>Iluminamos tus sueños, materializamos tus ideas</p>
         </section>
 
         {/* Líneas */}
@@ -382,6 +384,7 @@ export default function NosotrosPage() {
 
       <div className="svc-page">
         <section className="svc-cta">
+          <Franjas />
           <Photo src="/proyectos/corredor-solar.jpg" alt="" sizes="100vw" />
           <div>
             <h2>

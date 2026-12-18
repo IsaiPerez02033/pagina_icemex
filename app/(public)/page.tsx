@@ -3,12 +3,13 @@ import type { Metadata } from "next";
 import HeroSection from "@/components/HeroSection";
 import DestacadosSection from "@/components/DestacadosSection";
 import { lineShowcase } from "@/lib/fichas";
+import { og } from "@/lib/seo";
 
 export const metadata: Metadata = {
   // absolute: el template del layout agregaría " · ICEMEX" otra vez.
   title: { absolute: "ICEMEX — Iluminación pública, postes y luminarias LED en México" },
   description:
-    "Fabricante y distribuidor de alumbrado público, postes cónicos y rectos, luminarias LED, iluminación solar, reflectores, herrajes y material eléctrico. Cotiza tu proyecto de vialidad, parque o nave industrial. +20 años en México.",
+    "Fabricante y distribuidor de alumbrado público, postes, luminarias LED, iluminación solar y reflectores. Cotiza tu proyecto. Más de 20 años en México.",
   keywords: [
     "ICEMEX",
     "iluminación pública",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     "videovigilancia",
     "seguridad",
   ],
-  openGraph: { title: "ICEMEX — Iluminación pública, postes y material eléctrico" },
+  openGraph: og("", { title: "ICEMEX — Iluminación pública, postes y material eléctrico" }),
   alternates: { canonical: "https://icemex.mx" },
 };
 

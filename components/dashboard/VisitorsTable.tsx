@@ -8,7 +8,7 @@ export default function VisitorsTable({ data }: { data: TopPage[] }) {
       style={{
         padding: "20px",
         background: "rgba(var(--card-rgb), 0.6)",
-        border: "1px solid rgba(var(--cyan-rgb), 0.1)",
+        border: "1px solid rgba(var(--line-rgb), 0.1)",
         borderRadius: 16,
       }}
     >
@@ -38,7 +38,7 @@ export default function VisitorsTable({ data }: { data: TopPage[] }) {
                     letterSpacing: "0.1em",
                     textTransform: "uppercase",
                     fontWeight: 500,
-                    borderBottom: "1px solid rgba(var(--cyan-rgb), 0.08)",
+                    borderBottom: "1px solid rgba(var(--line-rgb), 0.08)",
                   }}
                 >
                   {h}
@@ -51,7 +51,7 @@ export default function VisitorsTable({ data }: { data: TopPage[] }) {
               <tr
                 key={row.page}
                 style={{
-                  borderBottom: "1px solid rgba(var(--cyan-rgb), 0.04)",
+                  borderBottom: "1px solid rgba(var(--line-rgb), 0.04)",
                 }}
               >
                 <td
@@ -72,7 +72,7 @@ export default function VisitorsTable({ data }: { data: TopPage[] }) {
                 <td
                   style={{
                     padding: "12px",
-                    color: "var(--accent-cyan)",
+                    color: "var(--accent-text)",
                     fontSize: 13,
                     fontWeight: 500,
                     fontVariantNumeric: "tabular-nums",

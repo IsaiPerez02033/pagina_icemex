@@ -120,7 +120,7 @@ export default function LeadMagnetForm({
         style={{
           padding: "clamp(28px, 4vw, 40px)",
           background: "rgba(var(--card-rgb), 0.65)",
-          border: "1px solid rgba(var(--cyan-rgb), 0.25)",
+          border: "1px solid rgba(var(--line-rgb), 0.25)",
           borderRadius: 28,
           backdropFilter: "blur(8px)",
           textAlign: "center",
@@ -134,10 +134,10 @@ export default function LeadMagnetForm({
             width: 64,
             height: 64,
             borderRadius: "50%",
-            background: "rgba(var(--cyan-rgb), 0.12)",
-            border: "1px solid rgba(var(--cyan-rgb), 0.3)",
+            background: "rgba(var(--accent-rgb), 0.12)",
+            border: "1px solid rgba(var(--accent-rgb), 0.3)",
             marginBottom: 20,
-            color: "var(--accent-cyan)",
+            color: "var(--accent-text)",
           }}
         >
           <svg
@@ -155,12 +155,9 @@ export default function LeadMagnetForm({
           </svg>
         </div>
         <h3
-          style={{
-            fontSize: 24,
+          className="t-sub" style={{
+            fontSize: 20,
             color: "var(--text-primary)",
-            fontWeight: 400,
-            letterSpacing: "0.04em",
-            textTransform: "none",
             marginBottom: 12,
             lineHeight: 1.2,
           }}
@@ -186,11 +183,11 @@ export default function LeadMagnetForm({
           style={{
             display: "inline-block",
             padding: "14px 28px",
-            background: "var(--accent-cyan)",
-            color: "var(--bg-primary)",
+            background: "var(--accent)",
+            color: "var(--on-accent)",
             fontSize: 12,
-            fontWeight: 600,
-            letterSpacing: "0.32em",
+            fontWeight: 700,
+            letterSpacing: "0.2em",
             textTransform: "uppercase",
             borderRadius: 999,
             textDecoration: "none",
@@ -212,7 +209,7 @@ export default function LeadMagnetForm({
         gap: 18,
         padding: "clamp(24px, 4vw, 36px)",
         background: "rgba(var(--card-rgb), 0.65)",
-        border: "1px solid rgba(var(--cyan-rgb), 0.18)",
+        border: "1px solid rgba(var(--line-rgb), 0.18)",
         borderRadius: 28,
         backdropFilter: "blur(8px)",
       }}
@@ -221,8 +218,9 @@ export default function LeadMagnetForm({
         <p
           style={{
             fontSize: 11,
-            color: "var(--accent-cyan)",
-            letterSpacing: "0.32em",
+            color: "var(--accent-text)",
+            letterSpacing: "0.2em",
+            fontWeight: 700,
             textTransform: "uppercase",
             marginBottom: 6,
           }}
@@ -230,12 +228,9 @@ export default function LeadMagnetForm({
           {eyebrow}
         </p>
         <h3
-          style={{
-            fontSize: 22,
+          className="t-sub" style={{
+            fontSize: 19,
             color: "var(--text-primary)",
-            fontWeight: 400,
-            letterSpacing: "0.02em",
-            textTransform: "none",
             lineHeight: 1.2,
             margin: 0,
           }}
@@ -295,13 +290,13 @@ export default function LeadMagnetForm({
         className="interactive"
         style={{
           padding: "16px 24px",
-          background: "var(--accent-cyan)",
-          color: "var(--bg-primary)",
+          background: "var(--accent)",
+          color: "var(--on-accent)",
           border: "none",
           borderRadius: 999,
           fontSize: 12,
-          fontWeight: 600,
-          letterSpacing: "0.32em",
+          fontWeight: 700,
+          letterSpacing: "0.2em",
           textTransform: "uppercase",
           cursor: "pointer",
           marginTop: 4,
@@ -311,7 +306,7 @@ export default function LeadMagnetForm({
           (e.currentTarget as HTMLButtonElement).style.transform =
             "translateY(-2px)";
           (e.currentTarget as HTMLButtonElement).style.boxShadow =
-            "0 12px 28px rgba(var(--cyan-rgb), 0.35)";
+            "0 12px 28px rgba(var(--accent-rgb), 0.35)";
         }}
         onMouseLeave={(e) => {
           (e.currentTarget as HTMLButtonElement).style.transform =
@@ -421,7 +416,7 @@ function SelectField({
           outline: "none",
           width: "100%",
           background: "rgba(var(--text-rgb), 0.04)",
-          border: "1px solid rgba(var(--cyan-rgb), 0.18)",
+          border: "1px solid rgba(var(--line-rgb), 0.18)",
           borderRadius: "var(--radius-md)",
           padding: "14px 16px",
           color: "var(--text-primary)",

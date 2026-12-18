@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
   description:
     "Política de privacidad de ICEMEX S.A. de C.V.: datos de contacto, formularios, asistente virtual, WhatsApp y estadísticas del sitio.",
   alternates: { canonical: "https://icemex.mx/privacidad" },
+  openGraph: og("/privacidad", { title: "Política de privacidad · ICEMEX" }),
 };
 
 export default function PrivacidadPage() {
@@ -13,9 +15,10 @@ export default function PrivacidadPage() {
       <div style={{ maxWidth: 800, margin: "0 auto" }}>
         <p
           style={{
-            color: "var(--accent-cyan)",
+            color: "var(--accent-text)",
             fontSize: 12,
-            letterSpacing: "0.32em",
+            letterSpacing: "0.2em",
+            fontWeight: 700,
             textTransform: "uppercase",
             marginBottom: 18,
           }}
@@ -23,14 +26,9 @@ export default function PrivacidadPage() {
           Legal
         </p>
         <h1
-          style={{
-            fontSize: "clamp(28px, 4vw, 48px)",
+          className="t-display t-page" style={{
             color: "var(--text-primary)",
-            fontWeight: 300,
-            letterSpacing: "0.04em",
-            lineHeight: 1.15,
             marginBottom: 40,
-            textTransform: "uppercase",
           }}
         >
           Política de privacidad
@@ -86,7 +84,7 @@ export default function PrivacidadPage() {
             contacto publicados en{" "}
             <a
               href="/#contacto"
-              style={{ color: "var(--accent-cyan)", textDecoration: "underline" }}
+              style={{ color: "var(--accent-text)", textDecoration: "underline" }}
             >
               icemex.mx
             </a>

@@ -105,9 +105,10 @@ export default function ProjectsCollage() {
         <div className="projects-title-collage" style={{ marginBottom: 64 }}>
           <p
             style={{
-              color: "var(--accent-cyan)",
+              color: "var(--accent-text)",
               fontSize: 12,
-              letterSpacing: "0.32em",
+              letterSpacing: "0.2em",
+              fontWeight: 700,
               textTransform: "uppercase",
               marginBottom: 16,
             }}
@@ -115,13 +116,8 @@ export default function ProjectsCollage() {
             04 — Casos
           </p>
           <h2
-            style={{
-              fontSize: "clamp(28px, 4vw, 52px)",
+            className="t-display" style={{
               color: "var(--text-primary)",
-              fontWeight: 300,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              lineHeight: 1.1,
               marginBottom: 16,
             }}
           >
@@ -160,7 +156,7 @@ export default function ProjectsCollage() {
                 <div className="collage-img-wrap">
                   <Image
                     src={p.image}
-                    alt=""
+                    alt={`${p.title} — ${p.location}`}
                     fill
                     sizes="(max-width: 880px) 100vw, 33vw"
                     style={{ objectFit: "cover" }}

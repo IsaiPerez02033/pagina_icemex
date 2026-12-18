@@ -9,6 +9,8 @@
  * que no hay salto de layout (CLS) ni un segundo LCP.
  */
 
+import Franjas from "./Franjas";
+
 export function HeroCopy() {
   return (
     <div className="assembly-copy">
@@ -58,6 +60,7 @@ export default function HeroStatic({ id }: { id?: string }) {
   return (
     <section id={id} className="hero-static">
       <div className="assembly-hero">
+        <Franjas className="hero-franjas" />
         <HeroCopy />
         <StaticArt />
       </div>

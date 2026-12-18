@@ -103,16 +103,17 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
       style={{
         position: "relative",
         background:
-          "linear-gradient(180deg, transparent 0%, rgba(var(--cyan-rgb), 0.03) 50%, transparent 100%)",
+          "linear-gradient(180deg, transparent 0%, rgba(var(--accent-rgb), 0.03) 50%, transparent 100%)",
       }}
     >
       <div style={{ maxWidth, margin: "0 auto" }}>
         <div style={{ marginBottom: 64 }}>
           <p
             style={{
-              color: "var(--accent-cyan)",
+              color: "var(--accent-text)",
               fontSize: 12,
-              letterSpacing: "0.32em",
+              letterSpacing: "0.2em",
+              fontWeight: 700,
               textTransform: "uppercase",
               marginBottom: 16,
             }}
@@ -120,17 +121,12 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
             Certificaciones
           </p>
           <h2
-            style={{
-              fontSize: "clamp(28px, 4vw, 52px)",
+            className="t-display" style={{
               color: "var(--text-primary)",
-              fontWeight: 300,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              lineHeight: 1.1,
               marginBottom: 16,
             }}
           >
-            Calidad <span style={{ color: "var(--accent-cyan)" }}>certificada</span>
+            Calidad <span style={{ color: "var(--accent)" }}>certificada</span>
           </h2>
           <p
             style={{
@@ -162,8 +158,8 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
               style={{
                 padding: 28,
                 background: "rgba(var(--card-rgb), 0.6)",
-                border: "1px solid rgba(var(--cyan-rgb), 0.12)",
-                borderLeft: "2px solid var(--accent-cyan)",
+                border: "1px solid rgba(var(--line-rgb), 0.12)",
+                borderLeft: "2px solid var(--accent)",
                 borderRadius: 22,
                 transition:
                   "border-color 0.3s ease, transform 0.3s ease, background 0.3s ease",
@@ -172,7 +168,7 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
               <p
                 style={{
                   fontSize: 11,
-                  color: "var(--accent-cyan)",
+                  color: "var(--accent-text)",
                   letterSpacing: "0.22em",
                   textTransform: "uppercase",
                   marginBottom: 10,
@@ -182,12 +178,9 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
                 ✓ Certificado
               </p>
               <h3
-                style={{
+                className="t-sub" style={{
                   color: "var(--text-primary)",
-                  fontSize: 18,
-                  fontWeight: 400,
-                  letterSpacing: "0.04em",
-                  textTransform: "none",
+                  fontSize: 16,
                   marginBottom: 10,
                   fontVariantNumeric: "tabular-nums",
                 }}
@@ -220,9 +213,10 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
         <div>
           <p
             style={{
-              color: "var(--accent-cyan)",
+              color: "var(--accent-text)",
               fontSize: 12,
-              letterSpacing: "0.32em",
+              letterSpacing: "0.2em",
+              fontWeight: 700,
               textTransform: "uppercase",
               marginBottom: 24,
             }}
@@ -233,7 +227,7 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
           <div
             className="warranty-list"
             style={{
-              borderTop: "1px solid rgba(var(--cyan-rgb), 0.1)",
+              borderTop: "1px solid rgba(var(--line-rgb), 0.1)",
             }}
           >
             {warranties.map((w) => (
@@ -245,7 +239,7 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
                   gridTemplateColumns: "1fr auto",
                   gap: 24,
                   padding: "20px 0",
-                  borderBottom: "1px solid rgba(var(--cyan-rgb), 0.06)",
+                  borderBottom: "1px solid rgba(var(--line-rgb), 0.06)",
                   alignItems: "center",
                 }}
               >
@@ -260,7 +254,7 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
                 </span>
                 <span
                   style={{
-                    color: "var(--accent-cyan)",
+                    color: "var(--accent-text)",
                     fontSize: 13,
                     letterSpacing: "0.16em",
                     textTransform: "uppercase",
@@ -276,7 +270,7 @@ export default function CertificationsBanner({ maxWidth = 1400 }: { maxWidth?: n
 
       <style jsx>{`
         .cert-card:hover {
-          border-color: rgba(var(--cyan-rgb), 0.4) !important;
+          border-color: rgba(var(--accent-rgb), 0.4) !important;
           transform: translateY(-3px);
           background: rgba(var(--card-rgb), 0.85) !important;
         }

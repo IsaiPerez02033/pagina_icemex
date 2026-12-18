@@ -107,7 +107,7 @@ export default function DashboardPage() {
                   href={`https://analytics.google.com/analytics/web/#/p${ga4Id.replace("G-", "")}/reports/reportinghub`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: "var(--accent-cyan)", textDecoration: "none" }}
+                  style={{ color: "var(--accent-text)", textDecoration: "none" }}
                 >
                   Ver GA4 →
                 </a>
@@ -169,7 +169,7 @@ export default function DashboardPage() {
               style={{
                 padding: "18px",
                 background: "rgba(var(--card-rgb), 0.6)",
-                border: "1px solid rgba(var(--cyan-rgb), 0.1)",
+                border: "1px solid rgba(var(--line-rgb), 0.1)",
                 borderRadius: 16,
                 display: "flex",
                 alignItems: "center",
@@ -181,11 +181,11 @@ export default function DashboardPage() {
                   width: 40,
                   height: 40,
                   borderRadius: 12,
-                  background: "rgba(var(--cyan-rgb), 0.1)",
+                  background: "rgba(var(--accent-rgb), 0.1)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  color: "var(--accent-cyan)",
+                  color: "var(--accent-text)",
                   flexShrink: 0,
                 }}
               >
@@ -214,7 +214,7 @@ export default function DashboardPage() {
                 >
                   {e.name}
                   {" · "}
-                  <span style={{ color: e.trend > 0 ? "var(--accent-cyan)" : "var(--accent-red)" }}>
+                  <span style={{ color: e.trend > 0 ? "var(--accent-text)" : "var(--accent-red)" }}>
                     {e.trend > 0 ? "+" : ""}{e.trend}%
                   </span>
                 </span>
@@ -236,7 +236,7 @@ export default function DashboardPage() {
           style={{
             padding: "20px",
             background: "rgba(var(--card-rgb), 0.6)",
-            border: "1px solid rgba(var(--cyan-rgb), 0.1)",
+            border: "1px solid rgba(var(--line-rgb), 0.1)",
             borderRadius: 16,
             display: "flex",
             alignItems: "center",
@@ -248,11 +248,11 @@ export default function DashboardPage() {
               width: 48,
               height: 48,
               borderRadius: "50%",
-              background: "rgba(var(--cyan-rgb), 0.12)",
+              background: "rgba(var(--accent-rgb), 0.12)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              border: "2px solid var(--accent-cyan)",
+              border: "2px solid var(--accent)",
             }}
           >
             <span

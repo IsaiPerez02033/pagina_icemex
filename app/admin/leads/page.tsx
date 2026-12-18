@@ -54,7 +54,7 @@ export default function LeadsPage() {
         </div>
         <a
           href="/api/admin/leads?format=csv"
-          style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 16px", borderRadius: 999, border: "1px solid rgba(var(--cyan-rgb), 0.3)", color: "var(--accent-cyan)", fontSize: 13, textDecoration: "none" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "10px 16px", borderRadius: 999, border: "1px solid rgba(var(--accent-rgb), 0.3)", color: "var(--accent-text)", fontSize: 13, textDecoration: "none" }}
         >
           <Download size={16} /> Exportar CSV
         </a>
@@ -87,7 +87,7 @@ export default function LeadsPage() {
                   <td style={cell}>{l.empresa || "—"}</td>
                   <td style={cell}>
                     {l.email ? (
-                      <a href={`mailto:${l.email}`} style={{ color: "var(--accent-cyan)", display: "inline-flex", gap: 6, alignItems: "center" }}>
+                      <a href={`mailto:${l.email}`} style={{ color: "var(--accent-text)", display: "inline-flex", gap: 6, alignItems: "center" }}>
                         <Mail size={14} /> {l.email}
                       </a>
                     ) : "—"}

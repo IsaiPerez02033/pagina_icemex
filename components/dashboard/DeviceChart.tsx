@@ -3,7 +3,7 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
 import type { DeviceData } from "@/lib/admin/types";
 
-const COLORS = ["var(--accent-cyan)", "rgba(var(--cyan-rgb), 0.5)", "rgba(var(--cyan-rgb), 0.25)"];
+const COLORS = ["var(--accent)", "rgba(var(--accent-rgb), 0.5)", "rgba(var(--accent-rgb), 0.25)"];
 
 export default function DeviceChart({ data }: { data: DeviceData[] }) {
   return (
@@ -11,7 +11,7 @@ export default function DeviceChart({ data }: { data: DeviceData[] }) {
       style={{
         padding: "20px",
         background: "rgba(var(--card-rgb), 0.6)",
-        border: "1px solid rgba(var(--cyan-rgb), 0.1)",
+        border: "1px solid rgba(var(--line-rgb), 0.1)",
         borderRadius: 16,
         height: 300,
       }}
@@ -46,7 +46,7 @@ export default function DeviceChart({ data }: { data: DeviceData[] }) {
           <Tooltip
             contentStyle={{
               background: "var(--bg-secondary)",
-              border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+              border: "1px solid rgba(var(--line-rgb), 0.15)",
               borderRadius: 10,
               fontSize: 12,
               color: "var(--text-primary)",

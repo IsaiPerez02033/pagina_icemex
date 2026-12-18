@@ -327,7 +327,7 @@ export default function FichaPage({ ficha, product }: FichaPageProps) {
                       src={f.thumb.src}
                       width={f.thumb.width}
                       height={f.thumb.height}
-                      alt=""
+                      alt={`${f.name} (${f.code})`}
                       loading="lazy"
                       decoding="async"
                     />

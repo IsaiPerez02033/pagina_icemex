@@ -91,9 +91,10 @@ export default function ProductsSection({ lines }: { lines: LineShowcase[] }) {
           <div>
             <p
               style={{
-                color: "var(--accent-cyan)",
+                color: "var(--accent-text)",
                 fontSize: 12,
-                letterSpacing: "0.32em",
+                letterSpacing: "0.2em",
+                fontWeight: 700,
                 textTransform: "uppercase",
                 marginBottom: 16,
               }}
@@ -101,13 +102,8 @@ export default function ProductsSection({ lines }: { lines: LineShowcase[] }) {
               02 — Catálogo 2026
             </p>
             <h2
-              style={{
-                fontSize: "clamp(28px, 4vw, 52px)",
+              className="t-display" style={{
                 color: "var(--text-primary)",
-                fontWeight: 300,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                lineHeight: 1.1,
               }}
             >
               Líneas de
@@ -154,7 +150,7 @@ export default function ProductsSection({ lines }: { lines: LineShowcase[] }) {
                       sizes="(max-width: 700px) 80vw, 340px"
                       width={c.photo.width}
                       height={c.photo.height}
-                      alt=""
+                      alt={`${lineNames[c.line]} ICEMEX`}
                       loading="lazy"
                       decoding="async"
                     />

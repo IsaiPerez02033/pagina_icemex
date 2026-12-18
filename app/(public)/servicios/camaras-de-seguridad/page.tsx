@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { og } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -25,6 +26,7 @@ import {
 import { CoveragePlan } from "@/components/ServiceArt";
 import { buildWhatsAppUrlProyectos } from "@/lib/whatsapp";
 import { cameraCatalog, fichas, getFicha } from "@/lib/fichas";
+import Franjas from "@/components/Franjas";
 
 const cameras = fichas.filter((f) => f.line === "CV");
 // Categorías en el orden del catálogo de videovigilancia.
@@ -32,16 +34,16 @@ const groups = [...new Set(cameras.map((f) => f.group ?? "Cámaras"))];
 
 export const metadata: Metadata = {
   title: "Venta e instalación de cámaras de seguridad",
-  description: `Cámaras de seguridad Wi-Fi para casa, comercio y exterior: ${cameras.length} modelos duales, PTZ, foco cámara y solares con vista desde el celular. Cotiza suministro, instalación y configuración con ICEMEX.`,
+  description: `Cámaras de seguridad Wi-Fi para casa, comercio y exterior: ${cameras.length} modelos duales, PTZ, foco cámara y solares. Cotiza suministro e instalación con ICEMEX.`,
   keywords: [
     "cámaras de seguridad", "venta de cámaras de seguridad", "instalación de cámaras", "cámaras wifi",
     "cámara PTZ", "foco cámara", "cámara solar", "cámara doble lente", "cámaras para exterior",
     "cámaras para casa", "CCTV", "videovigilancia",
   ],
   alternates: { canonical: "https://icemex.mx/servicios/camaras-de-seguridad" },
-  openGraph: {
+  openGraph: og("/servicios/camaras-de-seguridad", {
     images: [{ url: cameraCatalog.cover.src, width: cameraCatalog.cover.width, height: cameraCatalog.cover.height }],
-  },
+  }),
 };
 const faqs = [
   [
@@ -424,6 +426,7 @@ export default function Cameras() {
 
       {/* CTA */}
       <section className="svc-cta">
+        <Franjas />
         <Image src="/proyectos/vialidad-nocturna.jpg" alt="" fill sizes="100vw" style={{ objectFit: "cover" }} />
         <div>
           <h2>

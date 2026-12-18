@@ -52,7 +52,7 @@ function LoginForm() {
         alignItems: "center",
         justifyContent: "center",
         background:
-          "radial-gradient(ellipse at 50% 0%, rgba(var(--cyan-rgb), 0.08) 0%, var(--bg-primary) 60%)",
+          "radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), 0.08) 0%, var(--bg-primary) 60%)",
         padding: 24,
       }}
     >
@@ -75,8 +75,8 @@ function LoginForm() {
               width: 56,
               height: 56,
               borderRadius: 16,
-              background: "var(--accent-cyan)",
-              color: "var(--bg-primary)",
+              background: "var(--accent)",
+              color: "var(--on-accent)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -115,7 +115,7 @@ function LoginForm() {
           style={{
             padding: 28,
             background: "rgba(var(--card-rgb), 0.7)",
-            border: "1px solid rgba(var(--cyan-rgb), 0.12)",
+            border: "1px solid rgba(var(--line-rgb), 0.12)",
             borderRadius: 20,
             display: "flex",
             flexDirection: "column",
@@ -146,7 +146,7 @@ function LoginForm() {
                 width: "100%",
                 padding: "12px 14px",
                 background: "rgba(var(--text-rgb), 0.04)",
-                border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+                border: "1px solid rgba(var(--line-rgb), 0.15)",
                 borderRadius: 10,
                 color: "var(--text-primary)",
                 fontSize: 14,
@@ -180,7 +180,7 @@ function LoginForm() {
                   width: "100%",
                   padding: "12px 42px 12px 14px",
                   background: "rgba(var(--text-rgb), 0.04)",
-                  border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+                  border: "1px solid rgba(var(--line-rgb), 0.15)",
                   borderRadius: 10,
                   color: "var(--text-primary)",
                   fontSize: 14,
@@ -229,8 +229,8 @@ function LoginForm() {
             disabled={loading}
             style={{
               padding: "14px 20px",
-              background: "var(--accent-cyan)",
-              color: "var(--bg-primary)",
+              background: "var(--accent)",
+              color: "var(--on-accent)",
               border: "none",
               borderRadius: 12,
               fontSize: 13,

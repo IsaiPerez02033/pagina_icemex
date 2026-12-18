@@ -65,7 +65,7 @@ export default function Topbar({ onMenuClick }: Props) {
         display: "flex",
         alignItems: "center",
         justifyContent: "space-between",
-        borderBottom: "1px solid rgba(var(--cyan-rgb), 0.08)",
+        borderBottom: "1px solid rgba(var(--line-rgb), 0.08)",
         background: "var(--bg-primary)",
         minHeight: 64,
         gap: 12,
@@ -73,7 +73,7 @@ export default function Topbar({ onMenuClick }: Props) {
       }}
     >
       <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
-        <button onClick={onMenuClick} className="menu-btn" style={{ display: "none", width: 36, height: 36, borderRadius: "50%", border: "1px solid rgba(var(--cyan-rgb), 0.15)", background: "transparent", color: "var(--text-muted)", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}>
+        <button onClick={onMenuClick} className="menu-btn" style={{ display: "none", width: 36, height: 36, borderRadius: "50%", border: "1px solid rgba(var(--line-rgb), 0.15)", background: "transparent", color: "var(--text-muted)", alignItems: "center", justifyContent: "center", cursor: "pointer", flexShrink: 0 }}>
           <Menu size={18} />
         </button>
         <div style={{ minWidth: 0 }}>
@@ -92,7 +92,7 @@ export default function Topbar({ onMenuClick }: Props) {
             onClick={() => setShowDropdown((v) => !v)}
             style={{
               width: 36, height: 36, borderRadius: "50%",
-              border: "1px solid rgba(var(--cyan-rgb), 0.15)", background: "transparent",
+              border: "1px solid rgba(var(--line-rgb), 0.15)", background: "transparent",
               color: "var(--text-muted)", display: "flex", alignItems: "center",
               justifyContent: "center", cursor: "pointer", transition: "color 0.2s ease", flexShrink: 0,
               position: "relative",
@@ -103,8 +103,8 @@ export default function Topbar({ onMenuClick }: Props) {
               <span
                 style={{
                   position: "absolute", top: 2, right: 2, width: 8, height: 8,
-                  borderRadius: "50%", background: "var(--accent-cyan)",
-                  boxShadow: "0 0 6px var(--accent-cyan)",
+                  borderRadius: "50%", background: "var(--accent)",
+                  boxShadow: "0 0 6px var(--accent)",
                 }}
               />
             )}
@@ -114,12 +114,12 @@ export default function Topbar({ onMenuClick }: Props) {
             <div
               style={{
                 position: "absolute", top: 44, right: 0,                 width: "clamp(260px, 90vw, 320px)",
-                background: "var(--bg-secondary)", border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+                background: "var(--bg-secondary)", border: "1px solid rgba(var(--line-rgb), 0.15)",
                 borderRadius: 14, boxShadow: "0 16px 48px rgba(0,0,0,0.4)",
                 zIndex: 9200, overflow: "hidden",
               }}
             >
-              <div style={{ padding: "14px 16px", borderBottom: "1px solid rgba(var(--cyan-rgb), 0.08)" }}>
+              <div style={{ padding: "14px 16px", borderBottom: "1px solid rgba(var(--line-rgb), 0.08)" }}>
                 <span style={{ color: "var(--text-primary)", fontSize: 13, fontWeight: 500, letterSpacing: "0.04em" }}>Notificaciones</span>
               </div>
 
@@ -136,10 +136,10 @@ export default function Topbar({ onMenuClick }: Props) {
                         key={i}
                         style={{
                           padding: "10px 16px", display: "flex", alignItems: "center", gap: 10,
-                          borderBottom: "1px solid rgba(var(--cyan-rgb), 0.04)",
+                          borderBottom: "1px solid rgba(var(--line-rgb), 0.04)",
                         }}
                       >
-                        <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(var(--cyan-rgb), 0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--accent-cyan)", flexShrink: 0 }}>
+                        <div style={{ width: 32, height: 32, borderRadius: 8, background: "rgba(var(--accent-rgb), 0.08)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--accent-text)", flexShrink: 0 }}>
                           <Icon size={14} />
                         </div>
                         <div style={{ flex: 1, minWidth: 0 }}>
@@ -157,8 +157,8 @@ export default function Topbar({ onMenuClick }: Props) {
                 onClick={() => setShowDropdown(false)}
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
-                  padding: "10px 16px", borderTop: "1px solid rgba(var(--cyan-rgb), 0.08)",
-                  color: "var(--accent-cyan)", fontSize: 12, letterSpacing: "0.06em",
+                  padding: "10px 16px", borderTop: "1px solid rgba(var(--line-rgb), 0.08)",
+                  color: "var(--accent-text)", fontSize: 12, letterSpacing: "0.06em",
                   textDecoration: "none",
                 }}
               >
@@ -171,7 +171,7 @@ export default function Topbar({ onMenuClick }: Props) {
         <ThemeToggle />
 
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 36, height: 36, borderRadius: "50%", background: "var(--accent-cyan)", color: "var(--bg-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 14, flexShrink: 0 }}>
+          <div style={{ width: 36, height: 36, borderRadius: "50%", background: "var(--accent)", color: "var(--on-accent)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 14, flexShrink: 0 }}>
             {session?.user?.email?.charAt(0).toUpperCase() || "A"}
           </div>
           <div className="avatar-text">

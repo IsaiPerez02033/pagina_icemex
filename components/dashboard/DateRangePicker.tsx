@@ -17,7 +17,7 @@ export default function DateRangePicker({
   onChange: (r: DateRange) => void;
 }) {
   return (
-    <div style={{ display: "flex", gap: 4, background: "rgba(var(--card-rgb), 0.6)", borderRadius: 10, padding: 3, border: "1px solid rgba(var(--cyan-rgb), 0.08)", overflowX: "auto" }}>
+    <div style={{ display: "flex", gap: 4, background: "rgba(var(--card-rgb), 0.6)", borderRadius: 10, padding: 3, border: "1px solid rgba(var(--line-rgb), 0.08)", overflowX: "auto" }}>
       {options.map((o) => (
         <button
           key={o.value}
@@ -29,8 +29,8 @@ export default function DateRangePicker({
             cursor: "pointer",
             fontSize: 12,
             letterSpacing: "0.04em",
-            color: value === o.value ? "var(--bg-primary)" : "var(--text-muted)",
-            background: value === o.value ? "var(--accent-cyan)" : "transparent",
+            color: value === o.value ? "var(--on-accent)" : "var(--text-muted)",
+            background: value === o.value ? "var(--accent)" : "transparent",
             transition: "all 0.2s ease",
             fontWeight: value === o.value ? 500 : 400,
           }}

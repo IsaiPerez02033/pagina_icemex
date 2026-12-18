@@ -345,16 +345,16 @@ export default function ChatWidget() {
           width: 56,
           height: 56,
           borderRadius: "50%",
-          background: open ? "var(--bg-secondary)" : "var(--accent-cyan)",
-          border: "1px solid rgba(var(--cyan-rgb), 0.3)",
-          color: open ? "var(--accent-cyan)" : "var(--bg-primary)",
+          background: open ? "var(--bg-secondary)" : "var(--accent)",
+          border: "1px solid rgba(var(--accent-rgb), 0.3)",
+          color: open ? "var(--accent-text)" : "var(--on-accent)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           zIndex: 9001,
           boxShadow: open
             ? "0 8px 30px rgba(0,0,0,0.3)"
-            : "0 8px 30px rgba(var(--cyan-rgb), 0.35)",
+            : "0 8px 30px rgba(var(--accent-rgb), 0.35)",
           transition:
             "background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1)",
         }}
@@ -397,7 +397,7 @@ export default function ChatWidget() {
               height: 10,
               borderRadius: "50%",
               background: "var(--bg-primary)",
-              boxShadow: "0 0 0 2px var(--accent-cyan)",
+              boxShadow: "0 0 0 2px var(--accent)",
               animation: "chat-pulse 2s ease-in-out infinite",
             }}
           />
@@ -417,13 +417,13 @@ export default function ChatWidget() {
             width: "min(420px, calc(100vw - 32px))",
             height: "min(640px, calc(100dvh - 120px))",
             background: "var(--bg-primary)",
-            border: "1px solid rgba(var(--cyan-rgb), 0.18)",
+            border: "1px solid rgba(var(--line-rgb), 0.18)",
             borderRadius: 22,
             display: "flex",
             flexDirection: "column",
             zIndex: 9000,
             boxShadow:
-              "0 20px 60px rgba(0,0,0,0.5), 0 0 60px rgba(var(--cyan-rgb), 0.08)",
+              "0 20px 60px rgba(0,0,0,0.5), 0 0 60px rgba(var(--accent-rgb), 0.08)",
             overflow: "hidden",
             animation:
               "chat-slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
@@ -433,7 +433,7 @@ export default function ChatWidget() {
           <div
             style={{
               padding: "14px 18px",
-              borderBottom: "1px solid rgba(var(--cyan-rgb), 0.1)",
+              borderBottom: "1px solid rgba(var(--line-rgb), 0.1)",
               display: "flex",
               alignItems: "center",
               gap: 10,
@@ -450,7 +450,7 @@ export default function ChatWidget() {
                 borderRadius: "50%",
                 objectFit: "cover",
                 flexShrink: 0,
-                border: "1px solid rgba(var(--cyan-rgb), 0.2)",
+                border: "1px solid rgba(var(--line-rgb), 0.2)",
               }}
             />
             <div style={{ flex: 1, minWidth: 0 }}>
@@ -497,7 +497,7 @@ export default function ChatWidget() {
                 height: 28,
                 borderRadius: "50%",
                 background: "transparent",
-                border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+                border: "1px solid rgba(var(--line-rgb), 0.15)",
                 color: "var(--text-muted)",
                 display: "flex",
                 alignItems: "center",
@@ -547,17 +547,17 @@ export default function ChatWidget() {
                         ? "16px 16px 4px 16px"
                         : "16px 16px 16px 4px",
                       background: isUser
-                        ? "var(--accent-cyan)"
+                        ? "var(--accent)"
                         : "rgba(var(--card-rgb), 0.75)",
                       color: isUser
-                        ? "var(--bg-primary)"
+                        ? "var(--on-accent)"
                         : "var(--text-primary)",
                       fontSize: 13,
                       lineHeight: 1.6,
                       letterSpacing: "0.01em",
                       border: isUser
                         ? "none"
-                        : "1px solid rgba(var(--cyan-rgb), 0.1)",
+                        : "1px solid rgba(var(--line-rgb), 0.1)",
                       wordBreak: "break-word",
                     }}
                   >
@@ -632,7 +632,7 @@ export default function ChatWidget() {
                     padding: "12px 16px",
                     borderRadius: "16px 16px 16px 4px",
                     background: "rgba(var(--card-rgb), 0.6)",
-                    border: "1px solid rgba(var(--cyan-rgb), 0.08)",
+                    border: "1px solid rgba(var(--line-rgb), 0.08)",
                     display: "flex",
                     gap: 6,
                     alignItems: "center",
@@ -644,7 +644,7 @@ export default function ChatWidget() {
                       width: 7,
                       height: 7,
                       borderRadius: "50%",
-                      background: "var(--accent-cyan)",
+                      background: "var(--accent)",
                       animation: "typing-bounce 1.2s ease-in-out infinite",
                     }}
                   />
@@ -654,7 +654,7 @@ export default function ChatWidget() {
                       width: 7,
                       height: 7,
                       borderRadius: "50%",
-                      background: "var(--accent-cyan)",
+                      background: "var(--accent)",
                       animation: "typing-bounce 1.2s ease-in-out infinite",
                       animationDelay: "0.2s",
                     }}
@@ -665,7 +665,7 @@ export default function ChatWidget() {
                       width: 7,
                       height: 7,
                       borderRadius: "50%",
-                      background: "var(--accent-cyan)",
+                      background: "var(--accent)",
                       animation: "typing-bounce 1.2s ease-in-out infinite",
                       animationDelay: "0.4s",
                     }}
@@ -697,9 +697,9 @@ export default function ChatWidget() {
                   }}
                   style={{
                     fontSize: 11,
-                    color: "var(--accent-cyan)",
+                    color: "var(--accent-text)",
                     background: "transparent",
-                    border: "1px solid rgba(var(--cyan-rgb), 0.2)",
+                    border: "1px solid rgba(var(--line-rgb), 0.2)",
                     borderRadius: 999,
                     padding: "4px 14px",
                     cursor: "pointer",
@@ -735,8 +735,8 @@ export default function ChatWidget() {
                       textAlign: "left",
                       padding: "10px 14px",
                       marginBottom: 6,
-                      background: "rgba(var(--cyan-rgb), 0.04)",
-                      border: "1px solid rgba(var(--cyan-rgb), 0.1)",
+                      background: "rgba(var(--accent-rgb), 0.04)",
+                      border: "1px solid rgba(var(--line-rgb), 0.1)",
                       borderRadius: 12,
                       color: "var(--text-muted)",
                       fontSize: 12,
@@ -747,13 +747,13 @@ export default function ChatWidget() {
                     }}
                     onMouseEnter={(e) => {
                       const el = e.currentTarget as HTMLButtonElement;
-                      el.style.borderColor = "rgba(var(--cyan-rgb), 0.35)";
-                      el.style.background = "rgba(var(--cyan-rgb), 0.08)";
+                      el.style.borderColor = "rgba(var(--accent-rgb), 0.35)";
+                      el.style.background = "rgba(var(--accent-rgb), 0.08)";
                     }}
                     onMouseLeave={(e) => {
                       const el = e.currentTarget as HTMLButtonElement;
-                      el.style.borderColor = "rgba(var(--cyan-rgb), 0.1)";
-                      el.style.background = "rgba(var(--cyan-rgb), 0.04)";
+                      el.style.borderColor = "rgba(var(--line-rgb), 0.1)";
+                      el.style.background = "rgba(var(--accent-rgb), 0.04)";
                     }}
                   >
                     {s}
@@ -772,7 +772,7 @@ export default function ChatWidget() {
               display: "flex",
               gap: 8,
               padding: "10px 14px",
-              borderTop: "1px solid rgba(var(--cyan-rgb), 0.1)",
+              borderTop: "1px solid rgba(var(--line-rgb), 0.1)",
               background: "var(--bg-secondary)",
               flexShrink: 0,
             }}
@@ -788,7 +788,7 @@ export default function ChatWidget() {
                 flex: 1,
                 padding: "12px 14px",
                 background: "rgba(var(--text-rgb), 0.04)",
-                border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+                border: "1px solid rgba(var(--line-rgb), 0.15)",
                 borderRadius: 999,
                 color: "var(--text-primary)",
                 fontSize: 13,
@@ -804,11 +804,11 @@ export default function ChatWidget() {
                 height: 42,
                 borderRadius: "50%",
                 background: input.trim()
-                  ? "var(--accent-cyan)"
-                  : "rgba(var(--cyan-rgb), 0.08)",
+                  ? "var(--accent)"
+                  : "rgba(var(--accent-rgb), 0.08)",
                 border: "none",
                 color: input.trim()
-                  ? "var(--bg-primary)"
+                  ? "var(--on-accent)"
                   : "var(--text-muted)",
                 display: "flex",
                 alignItems: "center",
@@ -859,9 +859,9 @@ export default function ChatWidget() {
               50% { transform: scale(1.25); opacity: 0.5; }
             }
             .chat-code {
-              color: var(--accent-cyan);
+              color: var(--accent-text);
               text-decoration: underline;
-              text-decoration-color: rgba(var(--cyan-rgb), 0.4);
+              text-decoration-color: rgba(var(--accent-rgb), 0.4);
               text-underline-offset: 2px;
             }
             .chat-cards {
@@ -880,11 +880,11 @@ export default function ChatWidget() {
               padding: 6px;
               border-radius: 14px;
               background: rgba(var(--card-rgb), 0.75);
-              border: 1px solid rgba(var(--cyan-rgb), 0.14);
+              border: 1px solid rgba(var(--line-rgb), 0.14);
               transition: border-color 0.2s ease;
             }
             .chat-card:hover {
-              border-color: rgba(var(--cyan-rgb), 0.4);
+              border-color: rgba(var(--accent-rgb), 0.4);
             }
             .chat-card-main {
               display: flex;
@@ -901,7 +901,7 @@ export default function ChatWidget() {
               border-radius: 10px;
               object-fit: contain;
               padding: 3px;
-              background: radial-gradient(circle at 50% 42%, #3a3d44 0%, #15171b 100%);
+              background: radial-gradient(circle at 50% 42%, #3e3e3c 0%, #181816 100%);
             }
             .chat-card-text {
               display: flex;
@@ -927,14 +927,14 @@ export default function ChatWidget() {
               flex-shrink: 0;
               padding: 7px 11px;
               border-radius: 999px;
-              border: 1px solid rgba(var(--cyan-rgb), 0.25);
-              color: var(--accent-cyan);
+              border: 1px solid rgba(var(--line-rgb), 0.25);
+              color: var(--accent-text);
               font-size: 10.5px;
               font-weight: 600;
               letter-spacing: 0.08em;
             }
             .chat-card-pdf:hover {
-              background: rgba(var(--cyan-rgb), 0.1);
+              background: rgba(var(--accent-rgb), 0.1);
             }
             @media (max-width: 480px) {
               .chat-panel {

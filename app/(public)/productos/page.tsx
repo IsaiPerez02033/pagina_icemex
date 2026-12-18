@@ -1,4 +1,5 @@
 import ProductExplorer, { type ExplorerItem } from "@/components/ProductExplorer";
+import { og } from "@/lib/seo";
 import type { Metadata } from "next";
 import { catalogProducts, fichaForProduct, kpiValue, standaloneFichas } from "@/lib/fichas";
 
@@ -27,7 +28,7 @@ const items: ExplorerItem[] = [
 export const metadata: Metadata = {
   title: "Catálogo de productos",
   description:
-    "Explora las 8 líneas de producto ICEMEX: alumbrado público, iluminación solar, luminarios urbanos, reflectores, luminarios comerciales, postes, herrajes y cámaras de seguridad. Fichas técnicas con especificaciones, certificaciones y aplicaciones.",
+    "Explora las 8 líneas ICEMEX: alumbrado público, solar, urbano, reflectores, comerciales, postes, herrajes y cámaras de seguridad, con ficha técnica.",
   keywords: [
     "catálogo iluminación",
     "productos ICEMEX",
@@ -39,11 +40,11 @@ export const metadata: Metadata = {
     "cotizar luminarias",
     "cámaras de seguridad Wi-Fi",
   ],
-  openGraph: {
+  openGraph: og("/productos", {
     title: "Catálogo de productos · ICEMEX",
     description:
       `${items.length} productos en 8 líneas. Alumbrado público, solar, urbano, reflectores, comerciales, postes, herrajes y cámaras de seguridad.`,
-  },
+  }),
   alternates: { canonical: "https://icemex.mx/productos" },
 };
 
@@ -69,17 +70,13 @@ export default function ProductosPage() {
       <div style={{ paddingTop: 32, minHeight: "100vh" }}>
         <div style={{ maxWidth: 1200, margin: "0 auto", padding: "60px 32px 120px" }}>
           <h1
-            style={{
-              fontSize: "clamp(32px, 5vw, 56px)",
+            className="t-display t-page" style={{
               color: "var(--text-primary)",
-              fontWeight: 300,
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
               marginBottom: 24,
             }}
           >
             Catálogo de{" "}
-            <span style={{ color: "var(--accent-cyan)" }}>productos</span>
+            <span style={{ color: "var(--accent)" }}>productos</span>
           </h1>
           <p
             style={{
@@ -102,7 +99,7 @@ export default function ProductosPage() {
         dangerouslySetInnerHTML={{
           __html: `
             .product-card-link:hover {
-              border-color: rgba(var(--cyan-rgb), 0.4) !important;
+              border-color: rgba(var(--accent-rgb), 0.4) !important;
               transform: translateY(-3px);
               background: rgba(var(--card-rgb), 0.7) !important;
             }

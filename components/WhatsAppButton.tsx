@@ -116,7 +116,7 @@ export default function WhatsAppButton() {
           letter-spacing: 0.18em;
           text-transform: uppercase;
           white-space: nowrap;
-          border: 1px solid rgba(var(--cyan-rgb), 0.2);
+          border: 1px solid rgba(var(--line-rgb), 0.2);
           border-radius: 2px;
           opacity: 0;
           pointer-events: none;

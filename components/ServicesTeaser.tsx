@@ -104,9 +104,10 @@ export default function ServicesTeaser() {
           <div>
             <p
               style={{
-                color: "var(--accent-cyan)",
+                color: "var(--accent-text)",
                 fontSize: 12,
-                letterSpacing: "0.32em",
+                letterSpacing: "0.2em",
+                fontWeight: 700,
                 textTransform: "uppercase",
                 marginBottom: 16,
               }}
@@ -114,18 +115,13 @@ export default function ServicesTeaser() {
               03 — Servicios
             </p>
             <h2
-              style={{
-                fontSize: "clamp(28px, 4vw, 52px)",
+              className="t-display" style={{
                 color: "var(--text-primary)",
-                fontWeight: 300,
-                letterSpacing: "0.1em",
-                textTransform: "uppercase",
-                lineHeight: 1.1,
               }}
             >
               No solo te
               <br />
-              <span style={{ color: "var(--accent-cyan)" }}>vendemos</span>
+              <span style={{ color: "var(--accent)" }}>vendemos</span>
             </h2>
           </div>
           <p
@@ -158,7 +154,7 @@ export default function ServicesTeaser() {
                 position: "relative",
                 padding: "32px 28px",
                 background: "rgba(var(--card-rgb), 0.5)",
-                border: "1px solid rgba(var(--cyan-rgb), 0.12)",
+                border: "1px solid rgba(var(--line-rgb), 0.12)",
                 borderRadius: 22,
                 display: "flex",
                 flexDirection: "column",
@@ -171,21 +167,18 @@ export default function ServicesTeaser() {
               <span
                 style={{
                   fontSize: 13,
-                  color: "var(--accent-cyan)",
-                  letterSpacing: "0.32em",
-                  fontWeight: 500,
+                  color: "var(--accent-text)",
+                  letterSpacing: "0.2em",
+                  fontWeight: 700,
                   fontVariantNumeric: "tabular-nums",
                 }}
               >
                 {h.n}
               </span>
               <h3
-                style={{
+                className="t-sub" style={{
                   color: "var(--text-primary)",
-                  fontSize: 20,
-                  fontWeight: 400,
-                  letterSpacing: "0.02em",
-                  textTransform: "none",
+                  fontSize: 17,
                   margin: 0,
                   lineHeight: 1.2,
                 }}
@@ -220,11 +213,11 @@ export default function ServicesTeaser() {
             className="interactive"
             style={{
               padding: "18px 32px",
-              background: "var(--accent-cyan)",
-              color: "var(--bg-primary)",
+              background: "var(--accent)",
+              color: "var(--on-accent)",
               fontSize: 12,
-              fontWeight: 600,
-              letterSpacing: "0.32em",
+              fontWeight: 700,
+              letterSpacing: "0.2em",
               textTransform: "uppercase",
               borderRadius: 999,
               display: "inline-flex",
@@ -239,7 +232,7 @@ export default function ServicesTeaser() {
 
       <style jsx>{`
         :global(.services-teaser-card:hover) {
-          border-color: rgba(var(--cyan-rgb), 0.4) !important;
+          border-color: rgba(var(--accent-rgb), 0.4) !important;
           transform: translateY(-4px);
           background: rgba(var(--card-rgb), 0.7) !important;
         }

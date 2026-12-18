@@ -3,8 +3,8 @@
  * dos temas (como una pantalla), por eso usan colores fijos y no variables.
  */
 
-const CYAN = "#00d4ff";
-const INK = "#9fb0c6";
+const CYAN = "#fed253";
+const INK = "#aeaeac";
 
 function Label({ x, y, text, anchor = "start", size = 13 }: { x: number; y: number; text: string; anchor?: "start" | "middle" | "end"; size?: number }) {
   // Caja aproximada al texto (mayúsculas espaciadas ≈ 0.72 em por carácter).
@@ -12,7 +12,7 @@ function Label({ x, y, text, anchor = "start", size = 13 }: { x: number; y: numb
   const left = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x;
   return (
     <g>
-      <rect x={left} y={y - size - 6} width={w} height={size + 14} rx={(size + 14) / 2} fill="rgba(6,9,16,.82)" stroke="rgba(0,212,255,.45)" />
+      <rect x={left} y={y - size - 6} width={w} height={size + 14} rx={(size + 14) / 2} fill="rgba(10, 10, 8,.82)" stroke="rgba(254, 210, 83, .45)" />
       <text x={left + w / 2} y={y + 1} textAnchor="middle" fontSize={size} fill="#fff" letterSpacing=".12em" fontWeight={500}>
         {text}
       </text>
@@ -40,17 +40,17 @@ export function LuxStudy() {
           <stop offset="1" stopColor="#fff7c2" />
         </linearGradient>
         <pattern id="lux-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M24 0H0V24" fill="none" stroke="rgba(0,212,255,.07)" />
+          <path d="M24 0H0V24" fill="none" stroke="rgba(254, 210, 83, .07)" />
         </pattern>
       </defs>
-      <rect width="480" height="480" fill="#070c15" />
+      <rect width="480" height="480" fill="#0c0c0a" />
       <rect width="480" height="480" fill="url(#lux-grid)" />
 
       {/* Banquetas y arroyo vehicular */}
-      <rect x="0" y="150" width="480" height="40" fill="#121a26" />
-      <rect x="0" y="190" width="480" height="120" fill="#0d141f" />
-      <rect x="0" y="310" width="480" height="40" fill="#121a26" />
-      <line x1="0" y1="250" x2="480" y2="250" stroke="#cfd8e3" strokeOpacity=".5" strokeWidth="2" strokeDasharray="18 14" />
+      <rect x="0" y="150" width="480" height="40" fill="#1a1a18" />
+      <rect x="0" y="190" width="480" height="120" fill="#141412" />
+      <rect x="0" y="310" width="480" height="40" fill="#1a1a18" />
+      <line x1="0" y1="250" x2="480" y2="250" stroke="#d8d8d6" strokeOpacity=".5" strokeWidth="2" strokeDasharray="18 14" />
 
       <g style={{ mixBlendMode: "screen" }}>
         {poles.map((x) => (
@@ -73,7 +73,7 @@ export function LuxStudy() {
           ["5 lx", 320],
         ].map(([t, y]) => (
           <g key={t}>
-            <rect x="221" y={Number(y) - 11} width="38" height="15" rx="7.5" fill="rgba(7,12,21,.75)" />
+            <rect x="221" y={Number(y) - 11} width="38" height="15" rx="7.5" fill="rgba(12, 12, 10,.75)" />
             <text x="240" y={Number(y)}>{t}</text>
           </g>
         ))}
@@ -91,7 +91,7 @@ export function LuxStudy() {
         <g key={x}>
           <line x1={x} y1="168" x2={x} y2="204" stroke={CYAN} strokeWidth="3" />
           <rect x={x - 9} y="200" width="18" height="9" rx="3" fill="#fff" />
-          <circle cx={x} cy="168" r="7" fill="#070c15" stroke={CYAN} strokeWidth="3" />
+          <circle cx={x} cy="168" r="7" fill="#0c0c0a" stroke={CYAN} strokeWidth="3" />
         </g>
       ))}
 
@@ -99,7 +99,7 @@ export function LuxStudy() {
       <text x="24" y="66" fontSize="12" fill={INK} letterSpacing=".16em">VISTA EN PLANTA · VIALIDAD</text>
 
       {/* Lo que validamos */}
-      <g fontSize="12" fill="#e8edf5" letterSpacing=".04em">
+      <g fontSize="12" fill="#ededeb" letterSpacing=".04em">
         {["Lux promedio", "Uniformidad", "NOM-013-ENER"].map((t, i) => (
           <g key={t} transform={`translate(24 ${384 + i * 24})`}>
             <circle cx="7" cy="-4" r="7" fill="rgba(34,201,122,.18)" stroke="#22c97a" />
@@ -174,15 +174,15 @@ export function HiabTruck() {
     <svg viewBox="0 0 480 480" role="img" aria-label="Ilustración de camión con grúa HIAB izando un poste de alumbrado">
       <defs>
         <pattern id="hiab-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M24 0H0V24" fill="none" stroke="rgba(0,212,255,.07)" />
+          <path d="M24 0H0V24" fill="none" stroke="rgba(254, 210, 83, .07)" />
         </pattern>
         <radialGradient id="hiab-glow" cx=".5" cy="0" r="1">
           <stop offset="0" stopColor="#fff7c2" stopOpacity=".55" />
           <stop offset="1" stopColor="#fff7c2" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="hiab-sky" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#0a1220" />
-          <stop offset="1" stopColor="#070b13" />
+          <stop offset="0" stopColor="#121210" />
+          <stop offset="1" stopColor="#0c0c0a" />
         </linearGradient>
       </defs>
       <rect width="480" height="480" fill="url(#hiab-sky)" />
@@ -199,16 +199,16 @@ export function HiabTruck() {
         ))}
       </g>
 
-      <g fill="#0f1826" stroke={CYAN} strokeWidth="2.5" strokeLinejoin="round">
+      <g fill="#181816" stroke={CYAN} strokeWidth="2.5" strokeLinejoin="round">
         {/* Plataforma con postes acostados */}
         <rect x="110" y="330" width="176" height="28" rx="3" />
-        <g strokeWidth="2" stroke="#5c6f86">
+        <g strokeWidth="2" stroke="#6d6d6b">
           <line x1="150" y1="322" x2="282" y2="322" />
           <line x1="150" y1="314" x2="282" y2="314" />
         </g>
         {/* Cabina */}
         <path d="M30 372 V318 Q30 300 48 296 L82 292 Q100 292 104 306 L110 330 V372 Z" />
-        <path d="M46 306 L82 302 Q92 302 94 312 L98 326 H46 Z" fill="#14324a" />
+        <path d="M46 306 L82 302 Q92 302 94 312 L98 326 H46 Z" fill="#2d2d2b" />
         {/* Chasis */}
         <rect x="26" y="358" width="270" height="16" rx="3" />
         {/* Estabilizador */}
@@ -221,8 +221,8 @@ export function HiabTruck() {
       {/* Llantas */}
       {[66, 222, 262].map((x) => (
         <g key={x}>
-          <circle cx={x} cy="380" r="21" fill="#060910" stroke={CYAN} strokeWidth="2.5" />
-          <circle cx={x} cy="380" r="8" fill="none" stroke="#5c6f86" strokeWidth="2" />
+          <circle cx={x} cy="380" r="21" fill="#0a0a08" stroke={CYAN} strokeWidth="2.5" />
+          <circle cx={x} cy="380" r="8" fill="none" stroke="#6d6d6b" strokeWidth="2" />
         </g>
       ))}
 
@@ -233,17 +233,17 @@ export function HiabTruck() {
         <line x1="244" y1="150" x2="356" y2="96" strokeWidth="10" />
         <line x1="232" y1="176" x2="300" y2="112" strokeWidth="4" strokeOpacity=".7" />
       </g>
-      <circle cx="244" cy="150" r="9" fill="#060910" stroke={CYAN} strokeWidth="3" />
-      <circle cx="125" cy="254" r="9" fill="#060910" stroke={CYAN} strokeWidth="3" />
+      <circle cx="244" cy="150" r="9" fill="#0a0a08" stroke={CYAN} strokeWidth="3" />
+      <circle cx="125" cy="254" r="9" fill="#0a0a08" stroke={CYAN} strokeWidth="3" />
 
       {/* Gancho, eslinga y poste */}
-      <line x1="356" y1="96" x2="356" y2="140" stroke="#cfd8e3" strokeWidth="2" />
-      <path d="M346 136 Q356 150 366 136" fill="none" stroke="#cfd8e3" strokeWidth="3" />
-      <path d="M356 146 L351 196 M356 146 L362 196" stroke="#cfd8e3" strokeWidth="2" />
-      <rect x="350" y="166" width="12" height={ground - 174} rx="2" fill="#1b2738" stroke="#cfd8e3" strokeWidth="2" />
-      <path d="M356 170 Q356 152 372 150 L392 150" fill="none" stroke="#cfd8e3" strokeWidth="4" />
+      <line x1="356" y1="96" x2="356" y2="140" stroke="#d8d8d6" strokeWidth="2" />
+      <path d="M346 136 Q356 150 366 136" fill="none" stroke="#d8d8d6" strokeWidth="3" />
+      <path d="M356 146 L351 196 M356 146 L362 196" stroke="#d8d8d6" strokeWidth="2" />
+      <rect x="350" y="166" width="12" height={ground - 174} rx="2" fill="#262624" stroke="#d8d8d6" strokeWidth="2" />
+      <path d="M356 170 Q356 152 372 150 L392 150" fill="none" stroke="#d8d8d6" strokeWidth="4" />
       <rect x="380" y="144" width="30" height="11" rx="4" fill="#fff" />
-      <rect x={346} y={ground - 10} width="20" height="10" fill="#1b2738" stroke="#cfd8e3" strokeWidth="2" />
+      <rect x={346} y={ground - 10} width="20" height="10" fill="#262624" stroke="#d8d8d6" strokeWidth="2" />
 
       {/* Cota de altura */}
       <g stroke="#fff" strokeOpacity=".75" strokeWidth="1.5">
@@ -286,7 +286,7 @@ export function CoveragePlan() {
     <svg viewBox="0 0 480 480" role="img" aria-label="Plano ilustrativo de una casa con cinco cámaras Wi-Fi y su campo de visión">
       <defs>
         <pattern id="cov-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-          <path d="M24 0H0V24" fill="none" stroke="rgba(0,212,255,.07)" />
+          <path d="M24 0H0V24" fill="none" stroke="rgba(254, 210, 83, .07)" />
         </pattern>
         <radialGradient id="cov-fov" cx="0" cy="0" r="1">
           <stop offset="0" stopColor={CYAN} stopOpacity=".45" />
@@ -299,17 +299,17 @@ export function CoveragePlan() {
           <rect x="120" y="230" width="180" height="100" />
         </clipPath>
       </defs>
-      <rect width="480" height="480" fill="#070c15" />
+      <rect width="480" height="480" fill="#0c0c0a" />
       <rect width="480" height="480" fill="url(#cov-grid)" />
 
       {/* El plano va un poco reducido para que el pie de foto no tape la calle. */}
       <g transform="translate(24 4) scale(.9)">
       {/* Terreno, cochera y casa */}
-      <rect x="30" y="90" width="420" height="360" fill="#0b121c" stroke="#5c6f86" strokeDasharray="6 6" />
-      <rect x="300" y="330" width="100" height="120" fill="#121a26" />
+      <rect x="30" y="90" width="420" height="360" fill="#121210" stroke="#6d6d6b" strokeDasharray="6 6" />
+      <rect x="300" y="330" width="100" height="120" fill="#1a1a18" />
       <line x1="300" y1="450" x2="400" y2="450" stroke="#ffd23f" strokeWidth="4" />
-      <rect x="120" y="150" width="240" height="180" fill="#0f1826" stroke="#5c6f86" strokeWidth="3" />
-      <g stroke="#5c6f86" strokeWidth="2">
+      <rect x="120" y="150" width="240" height="180" fill="#181816" stroke="#6d6d6b" strokeWidth="3" />
+      <g stroke="#6d6d6b" strokeWidth="2">
         <line x1="240" y1="150" x2="240" y2="230" />
         <line x1="120" y1="230" x2="300" y2="230" />
         <line x1="300" y1="230" x2="300" y2="330" />
@@ -345,7 +345,7 @@ export function CoveragePlan() {
         ))}
       </g>
       <g transform={`translate(${router[0]} ${router[1]})`}>
-        <circle r="15" fill="#060910" stroke={CYAN} strokeWidth="2" />
+        <circle r="15" fill="#0a0a08" stroke={CYAN} strokeWidth="2" />
         <g fill="none" stroke={CYAN} strokeWidth="2" strokeLinecap="round">
           <path d="M-7 -1 Q0 -8 7 -1" />
           <path d="M-4 3 Q0 -1 4 3" />

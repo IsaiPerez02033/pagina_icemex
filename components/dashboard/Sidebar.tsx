@@ -54,7 +54,7 @@ export default function Sidebar({ mobileOpen, onClose }: Props) {
         width: isMobile ? 260 : collapsed ? 64 : 240,
         minHeight: "100dvh",
         background: "var(--bg-secondary)",
-        borderRight: "1px solid rgba(var(--cyan-rgb), 0.08)",
+        borderRight: "1px solid rgba(var(--line-rgb), 0.08)",
         display: "flex",
         flexDirection: "column",
         transition: "width 0.25s ease, transform 0.3s ease",
@@ -71,7 +71,7 @@ export default function Sidebar({ mobileOpen, onClose }: Props) {
       <div
         style={{
           padding: "20px 16px",
-          borderBottom: "1px solid rgba(var(--cyan-rgb), 0.08)",
+          borderBottom: "1px solid rgba(var(--line-rgb), 0.08)",
           display: "flex",
           alignItems: "center",
           gap: 10,
@@ -83,8 +83,8 @@ export default function Sidebar({ mobileOpen, onClose }: Props) {
             width: 32,
             height: 32,
             borderRadius: 8,
-            background: "var(--accent-cyan)",
-            color: "var(--bg-primary)",
+            background: "var(--accent)",
+            color: "var(--on-accent)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -125,7 +125,7 @@ export default function Sidebar({ mobileOpen, onClose }: Props) {
             style={{
               marginLeft: "auto",
               background: "transparent",
-              border: "1px solid rgba(var(--cyan-rgb), 0.2)",
+              border: "1px solid rgba(var(--line-rgb), 0.2)",
               borderRadius: "50%",
               width: 32,
               height: 32,
@@ -157,8 +157,8 @@ export default function Sidebar({ mobileOpen, onClose }: Props) {
                 gap: 10,
                 padding: "10px 12px",
                 borderRadius: 10,
-                color: active ? "var(--accent-cyan)" : "var(--text-muted)",
-                background: active ? "rgba(var(--cyan-rgb), 0.08)" : "transparent",
+                color: active ? "var(--accent-text)" : "var(--text-muted)",
+                background: active ? "rgba(var(--accent-rgb), 0.08)" : "transparent",
                 textDecoration: "none",
                 fontSize: 13,
                 letterSpacing: "0.02em",
@@ -178,7 +178,7 @@ export default function Sidebar({ mobileOpen, onClose }: Props) {
       <div
         style={{
           padding: "8px",
-          borderTop: "1px solid rgba(var(--cyan-rgb), 0.08)",
+          borderTop: "1px solid rgba(var(--line-rgb), 0.08)",
           display: "flex",
           flexDirection: "column",
           gap: 2,

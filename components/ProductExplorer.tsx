@@ -102,7 +102,7 @@ export default function ProductExplorer({ items }: { items: ExplorerItem[] }) {
                 src={p.thumb.src}
                 width={p.thumb.width}
                 height={p.thumb.height}
-                alt=""
+                alt={`${p.name} (${p.code})`}
                 loading="lazy"
                 decoding="async"
               />

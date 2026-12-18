@@ -68,8 +68,8 @@ const productLines = [
 ];
 
 const styles = `
-.footer-link:hover { color: var(--accent-cyan) !important; }
-.social-icon:hover { color: var(--accent-cyan) !important; border-color: var(--accent-cyan) !important; transform: translateY(-2px); background: rgba(var(--cyan-rgb), 0.08); }
+.footer-link:hover { color: var(--accent-text) !important; }
+.social-icon:hover { color: var(--accent-text) !important; border-color: var(--accent) !important; transform: translateY(-2px); background: rgba(var(--accent-rgb), 0.08); }
 `;
 
 export default function Footer() {
@@ -79,7 +79,7 @@ export default function Footer() {
       style={{
         position: "relative",
         background: "var(--bg-secondary)",
-        borderTop: "1px solid rgba(var(--cyan-rgb), 0.08)",
+        borderTop: "1px solid rgba(var(--line-rgb), 0.08)",
         padding: "64px 32px 32px",
         marginTop: 80,
       }}
@@ -97,14 +97,14 @@ export default function Footer() {
         {/* Columna 1 — Logo y descripción */}
         <div>
           <IcemexLogo
-            width={200}
-            height={52}
+            width={166}
+            height={60}
+            sizes="166px"
             style={{
               objectFit: "contain",
-              height: 52,
+              height: 60,
               width: "auto",
-              marginBottom: 20,
-              filter: "drop-shadow(0 0 14px rgba(var(--cyan-rgb), 0.18))",
+              marginBottom: 24,
             }}
           />
           <p
@@ -124,13 +124,11 @@ export default function Footer() {
         {/* Columna 2 — Navegación */}
         <div>
           <h3
-            style={{
-              textTransform: "none",
+            className="t-label" style={{
               color: "var(--text-primary)",
               fontSize: 12,
               letterSpacing: "0.22em",
               marginBottom: 18,
-              fontWeight: 500,
             }}
           >
             Navegación
@@ -164,13 +162,11 @@ export default function Footer() {
         {/* Columna 3 — Productos */}
         <div>
           <h3
-            style={{
-              textTransform: "none",
+            className="t-label" style={{
               color: "var(--text-primary)",
               fontSize: 12,
               letterSpacing: "0.22em",
               marginBottom: 18,
-              fontWeight: 500,
             }}
           >
             Productos
@@ -194,13 +190,11 @@ export default function Footer() {
         {/* Columna 4 — Contacto y redes sociales */}
         <div>
           <h3
-            style={{
-              textTransform: "none",
+            className="t-label" style={{
               color: "var(--text-primary)",
               fontSize: 12,
               letterSpacing: "0.22em",
               marginBottom: 18,
-              fontWeight: 500,
             }}
           >
             Contacto
@@ -234,7 +228,7 @@ export default function Footer() {
                   width: 36,
                   height: 36,
                   borderRadius: "50%",
-                  border: "1px solid rgba(var(--cyan-rgb), 0.18)",
+                  border: "1px solid rgba(var(--line-rgb), 0.18)",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -256,7 +250,7 @@ export default function Footer() {
           maxWidth: 1400,
           margin: "48px auto 0",
           paddingTop: 24,
-          borderTop: "1px solid rgba(var(--cyan-rgb), 0.06)",
+          borderTop: "1px solid rgba(var(--line-rgb), 0.06)",
           display: "flex",
           flexWrap: "wrap",
           gap: 16,
@@ -266,14 +260,14 @@ export default function Footer() {
       >
         <p
           style={{
-            color: "var(--accent-cyan)",
+            color: "var(--accent-text)",
             fontSize: 12,
-            letterSpacing: "0.28em",
+            letterSpacing: "0.2em",
             textTransform: "uppercase",
-            fontWeight: 300,
+            fontWeight: 700,
           }}
         >
-          Iluminamos tus sueños · Materializamos tus ideas
+          Iluminamos tus sueños, materializamos tus ideas
         </p>
         <p
           style={{
@@ -300,7 +294,7 @@ export default function Footer() {
             transition: "color 0.25s ease",
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLAnchorElement).style.color = "var(--accent-cyan)";
+            (e.currentTarget as HTMLAnchorElement).style.color = "var(--accent-text)";
           }}
           onMouseLeave={(e) => {
             (e.currentTarget as HTMLAnchorElement).style.color = "var(--text-muted)";

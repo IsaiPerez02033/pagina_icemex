@@ -87,31 +87,25 @@ export default function AboutSection({ productCount }: { productCount: number })
         <div className="about-text">
           <h2
             id="empresa"
-            style={{
-              color: "var(--accent-cyan)",
+            className="t-label" style={{
+              color: "var(--accent-text)",
               fontSize: 12,
-              letterSpacing: "0.32em",
-              textTransform: "uppercase",
+              letterSpacing: "0.2em",
+              fontWeight: 700,
               marginBottom: 16,
-              fontWeight: 400,
             }}
           >
             01 — Empresa
           </h2>
           <h2
-            style={{
-              fontSize: "clamp(28px, 4vw, 52px)",
+            className="t-display" style={{
               color: "var(--text-primary)",
-              fontWeight: 300,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              lineHeight: 1.1,
               marginBottom: 32,
             }}
           >
             Material eléctrico,
             <br />
-            <span style={{ color: "var(--accent-cyan)" }}>herrajes y luz</span>
+            <span style={{ color: "var(--accent)" }}>herrajes y luz</span>
           </h2>
           <p
             style={{
@@ -149,7 +143,7 @@ export default function AboutSection({ productCount }: { productCount: number })
               display: "flex",
               flexWrap: "wrap",
               gap: 8,
-              borderTop: "1px solid rgba(var(--cyan-rgb), 0.08)",
+              borderTop: "1px solid rgba(var(--line-rgb), 0.08)",
               paddingTop: 20,
             }}
           >
@@ -172,7 +166,7 @@ export default function AboutSection({ productCount }: { productCount: number })
                   fontSize: 11,
                   color: "var(--text-primary)",
                   padding: "4px 12px",
-                  border: "1px solid rgba(var(--cyan-rgb), 0.2)",
+                  border: "1px solid rgba(var(--line-rgb), 0.2)",
                   borderRadius: 999,
                   letterSpacing: "0.08em",
                 }}
@@ -188,8 +182,8 @@ export default function AboutSection({ productCount }: { productCount: number })
             display: "grid",
             gridTemplateColumns: "repeat(2, 1fr)",
             gap: 1,
-            background: "rgba(var(--cyan-rgb), 0.1)",
-            border: "1px solid rgba(var(--cyan-rgb), 0.1)",
+            background: "rgba(var(--accent-rgb), 0.1)",
+            border: "1px solid rgba(var(--line-rgb), 0.1)",
             borderRadius: 22,
             overflow: "hidden",
           }}
@@ -207,15 +201,7 @@ export default function AboutSection({ productCount }: { productCount: number })
                 minHeight: 180,
               }}
             >
-              <span
-                style={{
-                  fontSize: "clamp(40px, 5vw, 64px)",
-                  color: "var(--text-primary)",
-                  fontWeight: 300,
-                  letterSpacing: "0.04em",
-                  lineHeight: 1,
-                }}
-              >
+              <span className="t-num" style={{ fontSize: "clamp(32px, 3.8vw, 50px)" }}>
                 <AnimatedCounter value={s.val} prefix={s.prefix} suffix={s.suffix} />
               </span>
               <span

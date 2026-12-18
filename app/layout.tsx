@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Archivo, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
 import { GA_ID } from "@/lib/ga";
@@ -13,6 +13,15 @@ const inter = Inter({
   preload: true,
 });
 
+// Archivo con eje de ancho: los títulos usan Archivo Expanded (wdth 125),
+// ExtraBold y Black, como marca el manual de identidad.
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-archivo",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://icemex.mx"),
   title: {
@@ -20,7 +29,7 @@ export const metadata: Metadata = {
     template: "%s · ICEMEX",
   },
   description:
-    "ICEMEX S.A. de C.V. — Más de 20 años fabricando y distribuyendo luminarias LED, postes cónicos y rectos, herrajes, bases de concreto y material eléctrico. Iluminación pública, solar, comercial e industrial e instalación de cámaras de seguridad (CCTV) en toda la República Mexicana.",
+    "Más de 20 años fabricando y distribuyendo luminarias LED, postes, herrajes y material eléctrico. Alumbrado público, solar e instalación de cámaras en México.",
   keywords: [
     "ICEMEX",
     "iluminación pública",
@@ -62,19 +71,15 @@ export const metadata: Metadata = {
       "Fabricación, distribución y comercialización de material eléctrico, herrajes, postería y luminarias LED. +20 años iluminando México.",
     images: [
       {
-        url: "/opengraph-image",
+        url: "/opengraph-image.png",
         width: 1200,
         height: 630,
         alt: "ICEMEX — Iluminación pública y material eléctrico",
       },
     ],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "ICEMEX — Iluminando el futuro de México",
-    description:
-      "Fabricación, distribución y comercialización de material eléctrico, herrajes, postería y luminarias LED.",
-  },
+  // Solo el tipo de tarjeta: título, descripción e imagen salen de cada página.
+  twitter: { card: "summary_large_image" },
   robots: {
     index: true,
     follow: true,
@@ -90,7 +95,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#060910",
+  themeColor: "#1d1d1b",
 };
 
 const themeBootstrap = `
@@ -112,7 +117,7 @@ const themeBootstrap = `
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" suppressHydrationWarning className={inter.variable}>
+    <html lang="es" suppressHydrationWarning className={`${inter.variable} ${archivo.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
         <script

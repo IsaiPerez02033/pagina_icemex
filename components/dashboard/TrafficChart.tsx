@@ -9,7 +9,7 @@ export default function TrafficChart({ data }: { data: TrafficPoint[] }) {
       style={{
         padding: "20px",
         background: "rgba(var(--card-rgb), 0.6)",
-        border: "1px solid rgba(var(--cyan-rgb), 0.1)",
+        border: "1px solid rgba(var(--line-rgb), 0.1)",
         borderRadius: 16,
         height: 300,
       }}
@@ -27,7 +27,7 @@ export default function TrafficChart({ data }: { data: TrafficPoint[] }) {
       </h3>
       <ResponsiveContainer width="100%" height="85%">
         <LineChart data={data} margin={{ top: 4, right: 4, bottom: 4, left: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="rgba(var(--cyan-rgb), 0.06)" />
+          <CartesianGrid strokeDasharray="3 3" stroke="rgba(var(--line-rgb), 0.06)" />
           <XAxis
             dataKey="date"
             tick={{ fontSize: 10, fill: "var(--text-muted)" }}
@@ -44,7 +44,7 @@ export default function TrafficChart({ data }: { data: TrafficPoint[] }) {
           <Tooltip
             contentStyle={{
               background: "var(--bg-secondary)",
-              border: "1px solid rgba(var(--cyan-rgb), 0.15)",
+              border: "1px solid rgba(var(--line-rgb), 0.15)",
               borderRadius: 10,
               fontSize: 12,
               color: "var(--text-primary)",
@@ -53,15 +53,15 @@ export default function TrafficChart({ data }: { data: TrafficPoint[] }) {
           <Line
             type="monotone"
             dataKey="visitors"
-            stroke="var(--accent-cyan)"
+            stroke="var(--accent)"
             strokeWidth={2}
             dot={false}
-            activeDot={{ r: 4, fill: "var(--accent-cyan)" }}
+            activeDot={{ r: 4, fill: "var(--accent)" }}
           />
           <Line
             type="monotone"
             dataKey="pageViews"
-            stroke="rgba(var(--cyan-rgb), 0.4)"
+            stroke="rgba(var(--accent-rgb), 0.4)"
             strokeWidth={1.5}
             dot={false}
             strokeDasharray="4 4"

@@ -56,7 +56,7 @@ export default function ContactSection() {
           inset: 0,
           opacity: 0.08,
           backgroundImage:
-            "linear-gradient(rgba(var(--cyan-rgb),0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--cyan-rgb),0.5) 1px, transparent 1px)",
+            "linear-gradient(rgba(var(--line-rgb), 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(var(--line-rgb), 0.5) 1px, transparent 1px)",
           backgroundSize: "60px 60px",
           maskImage: "radial-gradient(ellipse at center, black 0%, transparent 75%)",
           WebkitMaskImage:
@@ -79,9 +79,10 @@ export default function ContactSection() {
         <div>
           <p
             style={{
-              color: "var(--accent-cyan)",
+              color: "var(--accent-text)",
               fontSize: 12,
-              letterSpacing: "0.32em",
+              letterSpacing: "0.2em",
+              fontWeight: 700,
               textTransform: "uppercase",
               marginBottom: 16,
             }}
@@ -89,19 +90,14 @@ export default function ContactSection() {
             05 — Contacto
           </p>
           <h2
-            style={{
-              fontSize: "clamp(32px, 4.5vw, 60px)",
+            className="t-display" style={{
               color: "var(--text-primary)",
-              fontWeight: 300,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              lineHeight: 1.05,
               marginBottom: 32,
             }}
           >
             Cotiza
             <br />
-            <span style={{ color: "var(--accent-cyan)" }}>tu proyecto</span>
+            <span style={{ color: "var(--accent)" }}>tu proyecto</span>
           </h2>
           <p
             style={{
@@ -169,7 +165,7 @@ export default function ContactSection() {
                 style={{
                   fontSize: 11,
                   letterSpacing: "0.22em",
-                  color: "var(--accent-cyan)",
+                  color: "var(--accent-text)",
                   marginBottom: 6,
                   textTransform: "uppercase",
                 }}
@@ -183,7 +179,7 @@ export default function ContactSection() {
                 style={{
                   fontSize: 11,
                   letterSpacing: "0.22em",
-                  color: "var(--accent-cyan)",
+                  color: "var(--accent-text)",
                   marginBottom: 6,
                   textTransform: "uppercase",
                 }}
@@ -227,7 +223,7 @@ export default function ContactSection() {
                 style={{
                   fontSize: 11,
                   letterSpacing: "0.22em",
-                  color: "var(--accent-cyan)",
+                  color: "var(--accent-text)",
                   marginBottom: 6,
                   textTransform: "uppercase",
                 }}
@@ -274,7 +270,7 @@ export default function ContactSection() {
             gap: 20,
             padding: "clamp(20px, 4vw, 36px)",
             background: "rgba(var(--card-rgb), 0.65)",
-            border: "1px solid rgba(var(--cyan-rgb), 0.12)",
+            border: "1px solid rgba(var(--line-rgb), 0.12)",
             borderRadius: 28,
             backdropFilter: "blur(8px)",
           }}
@@ -326,7 +322,7 @@ export default function ContactSection() {
                 minWidth: 200,
                 padding: "18px 24px",
                 background: "#25D366",
-                color: "#06210e",
+                color: "#181816",
                 border: "none",
                 borderRadius: 999,
                 fontSize: 12,
@@ -362,7 +358,7 @@ export default function ContactSection() {
                 padding: "18px 24px",
                 background: "transparent",
                 color: "var(--text-primary)",
-                border: "1px solid rgba(var(--cyan-rgb), 0.22)",
+                border: "1px solid rgba(var(--line-rgb), 0.22)",
                 borderRadius: 999,
                 fontSize: 12,
                 fontWeight: 500,
@@ -401,7 +397,7 @@ function Field({
   const baseStyle: React.CSSProperties = {
     background: "transparent",
     border: "none",
-    borderBottom: "1px solid rgba(var(--cyan-rgb), 0.18)",
+    borderBottom: "1px solid rgba(var(--line-rgb), 0.18)",
     padding: "10px 0",
     color: "var(--text-primary)",
     fontSize: 16,
