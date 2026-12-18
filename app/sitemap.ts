@@ -19,22 +19,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const coreRoutes: MetadataRoute.Sitemap = [
     {
       url: baseUrl,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 1,
       images: [...linePhotos, ...projects.map((p) => abs(p.image))],
     },
     {
       url: `${baseUrl}/servicios/camaras-de-seguridad`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
       images: [abs(cameraCatalog.cover.src), ...cameraPhotos],
     },
-    { url: `${baseUrl}/productos`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.9, images: linePhotos },
+    { url: `${baseUrl}/productos`, changeFrequency: "monthly", priority: 0.9, images: linePhotos },
     {
       url: `${baseUrl}/nosotros`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
       images: [
@@ -44,14 +41,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/servicios`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.8,
       images: photos("vialidad-parque", "solar-rural", "vialidad-nocturna", "andador-gam", "postes-torre", "fonatur", "corredor-solar", "acolman"),
     },
     {
       url: `${baseUrl}/catalogo`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.7,
       images: [abs(catalog.cover.src), abs(cameraCatalog.cover.src)],
@@ -60,7 +55,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const productRoutes: MetadataRoute.Sitemap = products.map((p) => ({
     url: `${baseUrl}/producto/${p.code}`,
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
     images: images(fichaForProduct(p.code)),
@@ -68,7 +62,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const fichaRoutes: MetadataRoute.Sitemap = standaloneFichas.map((f) => ({
     url: `${baseUrl}/producto/${f.code}`,
-    lastModified: new Date(),
     changeFrequency: "monthly" as const,
     priority: 0.7,
     images: images(f),

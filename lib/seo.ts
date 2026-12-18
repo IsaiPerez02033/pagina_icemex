@@ -25,6 +25,47 @@ const BRANDS = ["Philips", "CREE", "Osram", "Epistar", "Mean Well", "Bridgelux"]
 /** Marca del producto cuando no es ICEMEX: "Panel LED … marca CREE" → "CREE". */
 export const productBrand = (f: Ficha) => /\bmarca\s+(\S+)/i.exec(f.kind)?.[1] ?? "ICEMEX";
 
+/** Imagen del sitio al compartir un enlace (app/opengraph-image.png). */
+export const OG_IMAGE = {
+  url: "/opengraph-image.png",
+  width: 1200,
+  height: 630,
+  alt: "ICEMEX — Iluminación pública, postes y luminarias LED",
+};
+
+type OgExtra = {
+  title?: string;
+  description?: string;
+  images?: { url: string; width?: number; height?: number; alt?: string }[];
+};
+
+/**
+ * Open Graph completo de una página. Next NO mezcla el openGraph del layout
+ * con el de la página (lo reemplaza): sin esto, una página que solo define
+ * título pierde la imagen, el tipo y el nombre del sitio al compartirse.
+ */
+export function og(path: string, extra: OgExtra = {}) {
+  return {
+    type: "website" as const,
+    locale: "es_MX",
+    siteName: "ICEMEX",
+    url: `https://icemex.mx${path}`,
+    images: [OG_IMAGE],
+    ...extra,
+  };
+}
+
+/** Google muestra unos 155–160 caracteres de la descripción. */
+const DESC_MAX = 158;
+
+/** Corta en el último espacio antes del límite, sin dejar la frase a medias con signos. */
+export function clipDescription(text: string, max = DESC_MAX): string {
+  const t = text.replace(/\s+/g, " ").trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max - 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:.·|(—–-]+$/, "") + "…";
+}
+
 const WATTS_RX = /\bW\b/;
 
 /** Potencias en watts de la ficha: "60 – 150 W" → [60, 150]. */
@@ -91,11 +132,18 @@ export function seoTitle(f: Ficha, name: string): string {
   return `${name} — ${f.kind}${power}`;
 }
 
-/** Descripción para el resultado de búsqueda (≈160 caracteres útiles). */
+/**
+ * Descripción para el resultado de búsqueda, dentro del límite de Google:
+ * nombre, código y tipo siempre; datos clave y cierre solo si caben enteros.
+ */
 export function seoDescription(f: Ficha, name: string, code: string): string {
-  const lead = (f.summary || f.kind).replace(/[.…]?$/, ".");
+  const kind = /^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(f.kind) ? f.kind.charAt(0).toLowerCase() + f.kind.slice(1) : f.kind;
   const kpis = f.kpis.slice(0, 4).map(kpiValue).join(" · ");
-  return `${name} (${code}). ${lead}${kpis ? ` ${kpis}.` : ""} Ficha técnica en PDF y cotización por WhatsApp con ICEMEX.`;
+  let out = `${name} (${code}): ${kind.replace(/[.…]$/, "")}.`;
+  for (const part of [kpis && `${kpis}.`, "Ficha técnica en PDF y cotización con ICEMEX."]) {
+    if (part && out.length + 1 + part.length <= DESC_MAX) out += ` ${part}`;
+  }
+  return clipDescription(out);
 }
 
 /** Palabras clave: nombre, modelo, código, tipo, potencias, marcas y sinónimos. */
