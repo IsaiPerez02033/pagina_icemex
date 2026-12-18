@@ -27,7 +27,7 @@ export const productBrand = (f: Ficha) => /\bmarca\s+(\S+)/i.exec(f.kind)?.[1] ?
 
 /** Imagen del sitio al compartir un enlace (app/opengraph-image.png). */
 export const OG_IMAGE = {
-  url: "/opengraph-image.png",
+  url: "/opengraph-image.png?v=2",
   width: 1200,
   height: 630,
   alt: "ICEMEX — Iluminación pública, postes y luminarias LED",

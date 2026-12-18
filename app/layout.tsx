@@ -71,7 +71,7 @@ export const metadata: Metadata = {
       "Fabricación, distribución y comercialización de material eléctrico, herrajes, postería y luminarias LED. +20 años iluminando México.",
     images: [
       {
-        url: "/opengraph-image.png",
+        url: "/opengraph-image.png?v=2",
         width: 1200,
         height: 630,
         alt: "ICEMEX — Iluminación pública y material eléctrico",
