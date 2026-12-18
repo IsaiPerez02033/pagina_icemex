@@ -44,7 +44,7 @@ export default function LeadsPage() {
     <div style={{ maxWidth: 1400 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16, marginBottom: 24 }}>
         <div>
-          <h2 style={{ color: "var(--text-primary)", fontSize: 24, fontWeight: 400, letterSpacing: "0.02em", marginBottom: 4 }}>
+          <h2 style={{ color: "var(--text-primary)", fontSize: 24, marginBottom: 4 }}>
             Leads
             {loading && <Loader2 size={16} style={{ marginLeft: 12, animation: "spin 1s linear infinite", color: "var(--text-muted)" }} />}
           </h2>

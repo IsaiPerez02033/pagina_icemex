@@ -8,7 +8,7 @@ export default function BehaviorPage() {
   return (
     <div style={{ maxWidth: 1400 }}>
       <div style={{ marginBottom: 32 }}>
-        <h2 style={{ color: "var(--text-primary)", fontSize: 24, fontWeight: 400, letterSpacing: "0.02em", marginBottom: 4 }}>
+        <h2 style={{ color: "var(--text-primary)", fontSize: 24, marginBottom: 4 }}>
           Comportamiento de usuarios
         </h2>
         <p style={{ color: "var(--text-muted)", fontSize: 13 }}>
@@ -35,12 +35,12 @@ export default function BehaviorPage() {
             alignItems: "center",
             justifyContent: "center",
             margin: "0 auto 20px",
-            color: "#22c55e",
+            color: "var(--ok)",
           }}
         >
           <BadgeCheck size={32} />
         </div>
-        <h3 style={{ color: "var(--text-primary)", fontSize: 18, fontWeight: 400, marginBottom: 8 }}>
+        <h3 style={{ color: "var(--text-primary)", fontSize: 18, marginBottom: 8 }}>
           Microsoft Clarity · Conectado
         </h3>
         <p style={{ color: "var(--text-muted)", fontSize: 14, maxWidth: 520, margin: "0 auto", lineHeight: 1.7 }}>
@@ -89,7 +89,7 @@ export default function BehaviorPage() {
                   alignItems: "center",
                   justifyContent: "center",
                   margin: "0 auto 10px",
-                  color: "#22c55e",
+                  color: "var(--ok)",
                 }}
               >
                 <f.icon size={20} />

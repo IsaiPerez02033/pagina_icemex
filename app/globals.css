@@ -27,8 +27,9 @@
      (3.4:1), así que sobre oscuro va en amarillo, como en el manual. */
   --accent-text: var(--amarillo);
   --accent-orange: var(--naranja);
-  /* Solo para errores de formulario. */
+  /* Colores de estado (no son de marca): error y correcto. */
   --accent-red: #ff6b6b;
+  --ok: #4ade80;
   --text-primary: var(--gris-claro);
   --text-muted: #b9b7b1;
   --grid-lines: #3a3a37;
@@ -59,6 +60,7 @@ html[data-theme="light"] {
   --bg-secondary: var(--gris-claro);
   --accent-text: var(--rojo);
   --accent-red: #c8101d;
+  --ok: #15803d;
   --text-primary: var(--negro);
   --text-muted: #5a5a58;
   --grid-lines: #e2e2e0;

@@ -39,7 +39,9 @@ export default function DashboardPage() {
   const [devices, setDevices] = useState<DeviceData[]>(getDeviceData());
   const [pages, setPages] = useState<TopPage[]>(getTopPages());
   const [events, setEvents] = useState(getEvents());
-  const [realtime, setRealtime] = useState(getRealtimeUsers());
+  // El valor simulado es aleatorio: se asigna ya en el cliente para que el
+  // HTML del servidor y el del navegador coincidan (evita error de hidratación).
+  const [realtime, setRealtime] = useState(0);
 
   // Client-side page view counter (localStorage)
   const [localViews, setLocalViews] = useState(0);
@@ -50,6 +52,7 @@ export default function DashboardPage() {
     const current = parseInt(localStorage.getItem(key) || "0") + 1;
     localStorage.setItem(key, current.toString());
     setLocalViews(current);
+    setRealtime(getRealtimeUsers());
 
     // Fetch del API
     fetch("/api/admin/analytics")
@@ -81,8 +84,6 @@ export default function DashboardPage() {
             style={{
               color: "var(--text-primary)",
               fontSize: 24,
-              fontWeight: 400,
-              letterSpacing: "0.02em",
               marginBottom: 4,
             }}
           >
@@ -214,7 +215,7 @@ export default function DashboardPage() {
                 >
                   {e.name}
                   {" · "}
-                  <span style={{ color: e.trend > 0 ? "var(--accent-text)" : "var(--accent-red)" }}>
+                  <span style={{ color: e.trend > 0 ? "var(--ok)" : "var(--accent-red)" }}>
                     {e.trend > 0 ? "+" : ""}{e.trend}%
                   </span>
                 </span>
@@ -268,15 +269,8 @@ export default function DashboardPage() {
           </div>
           <div>
             <span
-              style={{
-                fontSize: 28,
-                color: "var(--text-primary)",
-                fontWeight: 300,
-                fontVariantNumeric: "tabular-nums",
-                display: "block",
-                lineHeight: 1,
-                marginBottom: 4,
-              }}
+              className="t-num"
+              style={{ fontSize: 26, color: "var(--text-primary)", display: "block", marginBottom: 6 }}
             >
               {realtime}
             </span>

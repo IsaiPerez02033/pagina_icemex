@@ -45,7 +45,7 @@ export default function SeoPage() {
   return (
     <div style={{ maxWidth: 1400 }}>
       <div style={{ marginBottom: 32 }}>
-        <h2 style={{ color: "var(--text-primary)", fontSize: 24, fontWeight: 400, letterSpacing: "0.02em", marginBottom: 4 }}>
+        <h2 style={{ color: "var(--text-primary)", fontSize: 24, marginBottom: 4 }}>
           SEO
           {loading && <Loader2 size={16} style={{ marginLeft: 10, animation: "spin 1s linear infinite", color: "var(--text-muted)", display: "inline-block" }} />}
         </h2>
@@ -62,7 +62,7 @@ export default function SeoPage() {
             display: "flex", alignItems: "center", gap: 10, fontSize: 12, color: "var(--text-muted)",
           }}
         >
-          <CheckCircle2 size={16} style={{ color: "#22c55e", flexShrink: 0 }} />
+          <CheckCircle2 size={16} style={{ color: "var(--ok)", flexShrink: 0 }} />
           <span>Conectado a Google Search Console · datos de los últimos 30 días.</span>
         </div>
       ) : (
@@ -92,7 +92,7 @@ export default function SeoPage() {
       </div>
 
       <div style={{ padding: "20px", background: "rgba(var(--card-rgb), 0.6)", border: "1px solid rgba(var(--line-rgb), 0.1)", borderRadius: 16 }}>
-        <h3 style={{ color: "var(--text-primary)", fontSize: 14, fontWeight: 500, letterSpacing: "0.04em", marginBottom: 16 }}>Top Keywords</h3>
+        <h3 style={{ color: "var(--text-primary)", fontSize: 14, marginBottom: 16 }}>Top Keywords</h3>
         {isRealData && keywords.length === 0 ? (
           <div style={{ textAlign: "center", padding: "32px 16px" }}>
             <p style={{ color: "var(--text-muted)", fontSize: 13, lineHeight: 1.7, maxWidth: 440, margin: "0 auto" }}>
@@ -118,7 +118,7 @@ export default function SeoPage() {
                     <td style={{ padding: "10px 12px", color: "var(--text-muted)", fontSize: 13, fontVariantNumeric: "tabular-nums" }}>{k.impressions.toLocaleString()}</td>
                     <td style={{ padding: "10px 12px", color: "var(--accent-text)", fontSize: 13, fontWeight: 500, fontVariantNumeric: "tabular-nums" }}>{k.clicks.toLocaleString()}</td>
                     <td style={{ padding: "10px 12px", color: "var(--text-muted)", fontSize: 13 }}>{k.ctr}%</td>
-                    <td style={{ padding: "10px 12px", color: k.position < 10 ? "#22c55e" : "var(--text-muted)", fontSize: 13, fontWeight: k.position < 10 ? 500 : 400 }}>
+                    <td style={{ padding: "10px 12px", color: k.position < 10 ? "var(--ok)" : "var(--text-muted)", fontSize: 13, fontWeight: k.position < 10 ? 500 : 400 }}>
                       {k.position.toFixed(1)}
                     </td>
                   </tr>

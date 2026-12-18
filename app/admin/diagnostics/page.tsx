@@ -28,7 +28,7 @@ export default function DiagnosticsPage() {
 
   return (
     <div style={{ maxWidth: 900 }}>
-      <h2 style={{ color: "var(--text-primary)", fontSize: 24, fontWeight: 400, marginBottom: 8 }}>
+      <h2 style={{ color: "var(--text-primary)", fontSize: 24, marginBottom: 8 }}>
         Diagnóstico de conexiones
       </h2>
       <p style={{ color: "var(--text-muted)", fontSize: 13, marginBottom: 32 }}>
@@ -37,7 +37,7 @@ export default function DiagnosticsPage() {
 
       {/* Env vars */}
       <section style={{ marginBottom: 40 }}>
-        <h3 style={{ color: "var(--accent-text)", fontSize: 14, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>
+        <h3 style={{ color: "var(--accent-text)", fontSize: 13, marginBottom: 16 }}>
           Variables de entorno
         </h3>
         <div style={{ display: "grid", gap: 8 }}>
@@ -57,7 +57,7 @@ export default function DiagnosticsPage() {
                 <span style={{ color: "var(--text-primary)", fontSize: 13, fontFamily: "monospace" }}>{key}</span>
                 <span
                   style={{
-                    color: String(value).includes("FALTA") ? "var(--accent-red)" : "#22c55e",
+                    color: String(value).includes("FALTA") ? "var(--accent-red)" : "var(--ok)",
                     fontSize: 12,
                     fontFamily: "monospace",
                   }}
@@ -71,7 +71,7 @@ export default function DiagnosticsPage() {
 
       {/* Connection tests */}
       <section>
-        <h3 style={{ color: "var(--accent-text)", fontSize: 14, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 16 }}>
+        <h3 style={{ color: "var(--accent-text)", fontSize: 13, marginBottom: 16 }}>
           Pruebas de conexión
         </h3>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -96,7 +96,7 @@ export default function DiagnosticsPage() {
               >
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
                   {result.status === "ok" ? (
-                    <Check size={16} color="#22c55e" />
+                    <Check size={16} color="var(--ok)" />
                   ) : result.status === "error" ? (
                     <X size={16} color="var(--accent-red)" />
                   ) : (
@@ -117,7 +117,7 @@ export default function DiagnosticsPage() {
                       fontSize: 10,
                       padding: "2px 8px",
                       borderRadius: 99,
-                      color: result.status === "ok" ? "#22c55e" : result.status === "error" ? "var(--accent-red)" : "var(--text-muted)",
+                      color: result.status === "ok" ? "var(--ok)" : result.status === "error" ? "var(--accent-red)" : "var(--text-muted)",
                       background: result.status === "ok" ? "rgba(34,197,94,0.1)" : result.status === "error" ? "rgba(var(--accent-red), 0.1)" : "rgba(var(--accent-rgb), 0.1)",
                       letterSpacing: "0.06em",
                       textTransform: "uppercase",
@@ -144,7 +144,7 @@ export default function DiagnosticsPage() {
           border: "1px solid rgba(var(--line-rgb), 0.12)",
         }}
       >
-        <h3 style={{ color: "var(--text-primary)", fontSize: 16, fontWeight: 500, marginBottom: 16 }}>
+        <h3 style={{ color: "var(--text-primary)", fontSize: 16, marginBottom: 16 }}>
           ¿Qué hacer si algo falla?
         </h3>
         <ul style={{ color: "var(--text-muted)", fontSize: 13, lineHeight: 2, paddingLeft: 20 }}>

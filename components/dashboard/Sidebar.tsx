@@ -1,7 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
+import IcemexLogo from "@/components/IcemexLogo";
 import { useState, useEffect } from "react";
 import {
   LayoutDashboard,
@@ -78,46 +80,29 @@ export default function Sidebar({ mobileOpen, onClose }: Props) {
           overflow: "hidden",
         }}
       >
-        <div
-          style={{
-            width: 32,
-            height: 32,
-            borderRadius: 8,
-            background: "var(--accent)",
-            color: "var(--on-accent)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontWeight: 700,
-            fontSize: 16,
-            flexShrink: 0,
-          }}
-        >
-          I
-        </div>
-        {(isMobile || !collapsed) && (
-          <span
-            style={{
-              color: "var(--text-primary)",
-              fontSize: 14,
-              fontWeight: 600,
-              letterSpacing: "0.04em",
-              whiteSpace: "nowrap",
-            }}
-          >
-            ICEMEX
+        {isMobile || !collapsed ? (
+          <span style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <IcemexLogo
+              width={150}
+              height={54}
+              sizes="150px"
+              style={{ width: 150, height: "auto", objectFit: "contain" }}
+            />
             <span
               style={{
                 color: "var(--text-muted)",
-                fontWeight: 400,
+                fontWeight: 700,
                 fontSize: 10,
-                display: "block",
-                letterSpacing: "0.12em",
+                letterSpacing: "0.2em",
+                textTransform: "uppercase",
               }}
             >
-              Admin
+              Panel de administración
             </span>
           </span>
+        ) : (
+          // Barra colapsada: solo el isotipo (mínimo 32 px en pantalla).
+          <Image src="/isotipo-icemex.png" alt="ICEMEX" width={32} height={32} style={{ flexShrink: 0 }} />
         )}
         {isMobile && (
           <button

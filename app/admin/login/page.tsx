@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
+import IcemexLogo from "@/components/IcemexLogo";
 import { Zap, Loader2, Eye, EyeOff } from "lucide-react";
 
 function LoginForm() {
@@ -71,32 +72,18 @@ function LoginForm() {
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ delay: 0.1, duration: 0.4 }}
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: 16,
-              background: "var(--accent)",
-              color: "var(--on-accent)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 700,
-              fontSize: 24,
-              margin: "0 auto 16px",
-            }}
+            style={{ display: "flex", justifyContent: "center", marginBottom: 20 }}
           >
-            I
+            <IcemexLogo
+              width={190}
+              height={69}
+              sizes="190px"
+              priority
+              style={{ width: 190, height: "auto", objectFit: "contain" }}
+            />
           </motion.div>
-          <h1
-            style={{
-              color: "var(--text-primary)",
-              fontSize: 22,
-              fontWeight: 500,
-              letterSpacing: "0.04em",
-              marginBottom: 4,
-            }}
-          >
-            ICEMEX Admin
+          <h1 style={{ color: "var(--text-primary)", fontSize: 20, marginBottom: 6 }}>
+            Acceso al panel
           </h1>
           <p
             style={{

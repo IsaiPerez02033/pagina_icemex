@@ -57,27 +57,18 @@ export default function MetricCard({ label, value, change, icon }: MetricCardDat
       </div>
 
       <div>
-        <span
-          style={{
-            fontSize: 32,
-            color: "var(--text-primary)",
-            fontWeight: 300,
-            letterSpacing: "0.02em",
-            lineHeight: 1,
-            fontVariantNumeric: "tabular-nums",
-          }}
-        >
+        <span className="t-num" style={{ fontSize: 28, color: "var(--text-primary)" }}>
           {value}
         </span>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12 }}>
         {isPositive ? (
-          <TrendingUp size={14} color="var(--accent-text)" />
+          <TrendingUp size={14} color="var(--ok)" />
         ) : (
           <TrendingDownIcon size={14} color="var(--accent-red)" />
         )}
-        <span style={{ color: isPositive ? "var(--accent-text)" : "var(--accent-red)", fontWeight: 500 }}>
+        <span style={{ color: isPositive ? "var(--ok)" : "var(--accent-red)", fontWeight: 500 }}>
           {isPositive ? "+" : ""}{change}%
         </span>
         <span style={{ color: "var(--text-muted)" }}>vs ayer</span>

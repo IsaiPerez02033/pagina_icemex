@@ -38,7 +38,7 @@ export default function AnalyticsPage() {
     <div style={{ maxWidth: 1400 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 32, flexWrap: "wrap", gap: 16 }}>
         <div>
-          <h2 style={{ color: "var(--text-primary)", fontSize: 24, fontWeight: 400, letterSpacing: "0.02em", marginBottom: 4 }}>
+          <h2 style={{ color: "var(--text-primary)", fontSize: 24, marginBottom: 4 }}>
             Analytics
             {loading && <Loader2 size={16} style={{ marginLeft: 10, animation: "spin 1s linear infinite", color: "var(--text-muted)", display: "inline-block" }} />}
           </h2>
