@@ -15,10 +15,11 @@ export function HeroCopy() {
   return (
     <div className="assembly-copy">
       <p className="assembly-eyebrow">ICEMEX · Ingeniería que ilumina</p>
+      {/* Eslogan oficial del manual de identidad, en Archivo Expanded Black. */}
       <h1>
-        Iluminación que transforma.
+        Iluminamos tus sueños,
         <br />
-        <span>Seguridad que protege.</span>
+        <span>materializamos tus ideas</span>
       </h1>
       <p className="assembly-description">
         Del poste al último punto de luz. Fabricación, suministro e instalación

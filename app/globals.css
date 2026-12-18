@@ -2689,12 +2689,14 @@ body[data-chat-open="true"] .wa-fab {
   }
 }
 @media (max-width:760px) and (max-height:740px) {
-  .assembly-copy h1 { font-size:24px; }
+  /* El tope por ancho evita que "MATERIALIZAMOS" (la palabra más larga del
+     eslogan) se parta en pantallas de 320 px. */
+  .assembly-copy h1 { font-size:min(24px, calc((100vw - 44px) / 12.4)); }
   .assembly-viewport { top:270px; }
 }
 @media (max-width:760px) and (max-height:500px) and (orientation:landscape) {
   .assembly-copy { top:96px; width:44%; left:24px; }
-  .assembly-copy h1 { font-size:22px; }
+  .assembly-copy h1 { font-size:min(22px, calc(44vw / 12.4)); }
   .assembly-actions { margin-top:12px; }
   .assembly-actions a { padding:9px; font-size:10px; }
   .assembly-viewport { top:84px; bottom:88px; width:50%; }
