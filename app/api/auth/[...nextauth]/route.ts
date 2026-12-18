@@ -2,12 +2,24 @@ import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { getClientIp, hashIp, rateLimit, safeEqual } from "@/lib/security";
 
+const SITE_URL = "https://icemex.mx";
+
 // NextAuth v4 lee process.env.NEXTAUTH_URL internamente. Si no está configurada
 // en Vercel, la auto-detectamos desde VERCEL_URL (que Vercel siempre expone).
 if (!process.env.NEXTAUTH_URL) {
   process.env.NEXTAUTH_URL = process.env.VERCEL_URL
     ? `https://${process.env.VERCEL_URL}`
     : "http://localhost:3000";
+}
+
+// En producción la URL de autenticación es siempre el dominio real. Si en
+// Vercel quedó guardada la de un despliegue viejo (*.vercel.app), al cerrar
+// sesión NextAuth mandaba al visitante a esa copia antigua del sitio.
+if (
+  process.env.VERCEL_ENV === "production" &&
+  /\.vercel\.app\/?$/.test(process.env.NEXTAUTH_URL)
+) {
+  process.env.NEXTAUTH_URL = SITE_URL;
 }
 
 const isHttps = process.env.NEXTAUTH_URL.startsWith("https://");

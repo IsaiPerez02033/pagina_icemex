@@ -9,14 +9,16 @@
 //   icemex:rt                 ZSET  visitante → último timestamp (tiempo real)
 //   icemex:timeline           LIST  últimos 20 eventos (notificaciones)
 //
-// Leer 30 días son ~155 comandos en UN solo pipeline (antes: SCAN + GET por
+// Leer 30 días (más los 30 anteriores, para comparar) son ~300 comandos en
+// dos pipelines (antes: SCAN + GET por
 // clave en serie, miles de viajes). Las fechas van en hora de México.
 
 import type { Redis } from "@upstash/redis";
 import { mxDate } from "@/lib/security";
 
 const PREFIX = "icemex:";
-const TTL = 35 * 24 * 3600;
+// 100 días: alcanza para comparar 30 días contra los 30 anteriores.
+const TTL = 100 * 24 * 3600;
 const REALTIME_WINDOW_MS = 5 * 60 * 1000;
 
 // Días anteriores a este corte se guardaron con el formato viejo
@@ -84,9 +86,10 @@ interface DayData {
   uv: number;
 }
 
-function lastDates(days: number): string[] {
+/** Las `days` fechas (hora de México) que terminan `offset` días antes de hoy. */
+function dateRange(days: number, offset = 0): string[] {
   const out: string[] = [];
-  for (let i = days; i >= 0; i--) {
+  for (let i = days - 1 + offset; i >= offset; i--) {
     out.push(mxDate(new Date(Date.now() - i * 24 * 3600 * 1000)));
   }
   return out;
@@ -148,8 +151,15 @@ async function legacyDay(redis: Redis, date: string): Promise<DayData> {
   };
 }
 
-async function readDays(redis: Redis, days: number): Promise<DayData[]> {
-  const dates = lastDates(days);
+/**
+ * Lee los días pedidos en UN pipeline. Al final agrega un PFCOUNT sobre todas
+ * las claves de visitantes: da los únicos del periodo completo (sumar los
+ * únicos de cada día contaría dos veces a quien vuelve otro día).
+ */
+async function readDays(
+  redis: Redis,
+  dates: string[]
+): Promise<{ days: DayData[]; uniques: number }> {
   const p = redis.pipeline();
   for (const d of dates) {
     p.hgetall(dayKey(d, "pv"));
@@ -158,9 +168,11 @@ async function readDays(redis: Redis, days: number): Promise<DayData[]> {
     p.hgetall(dayKey(d, "event"));
     p.pfcount(dayKey(d, "uv"));
   }
+  const [firstUv, ...restUv] = dates.map((d) => dayKey(d, "uv"));
+  p.pfcount(firstUv, ...restUv);
   const res = await p.exec<unknown[]>();
 
-  return Promise.all(
+  const days = await Promise.all(
     dates.map(async (date, i) => {
       const day: DayData = {
         date,
@@ -176,6 +188,7 @@ async function readDays(redis: Redis, days: number): Promise<DayData[]> {
       return day;
     })
   );
+  return { days, uniques: Number(res[dates.length * 5]) || 0 };
 }
 
 function merge(list: Counts[]): Counts {
@@ -191,19 +204,52 @@ const top = (c: Counts, n: number) =>
     .sort(([, a], [, b]) => b - a)
     .slice(0, n);
 
+/** Cambio porcentual contra el periodo anterior; null si no hay con qué comparar. */
+function pct(now: number, before: number | null): number | null {
+  if (before === null || before <= 0) return null;
+  return Math.round(((now - before) / before) * 1000) / 10;
+}
+
 export async function getDashboardData(redis: Redis, days = 30) {
-  const [data, realtime] = await Promise.all([
-    readDays(redis, days),
+  const [current, previous, realtime] = await Promise.all([
+    readDays(redis, dateRange(days)),
+    readDays(redis, dateRange(days, days)),
     redis.zcount(`${PREFIX}rt`, Date.now() - REALTIME_WINDOW_MS, "+inf"),
   ]);
+  const data = current.days;
+  // La gráfica de "hoy" sería un solo punto: se le da contexto con 7 días.
+  const chartDays = days >= 7 ? data : (await readDays(redis, dateRange(7))).days;
 
   const pv = merge(data.map((d) => d.pv));
   const devices = merge(data.map((d) => d.device));
   const totalDevices = sum(devices) || 1;
+  const events = merge(data.map((d) => d.event));
+  const pageViews = sum(pv);
+
+  // Solo se compara si el periodo anterior está (casi) completo: con menos
+  // historial guardado el porcentaje saldría inflado.
+  const prevDaysWithData = previous.days.filter((d) => sum(d.pv) > 0).length;
+  const comparable = prevDaysWithData >= Math.ceil(days * 0.8);
+  const prevEvents = merge(previous.days.map((d) => d.event));
+  const prevPageViews = sum(merge(previous.days.map((d) => d.pv)));
+  const prev = <T,>(v: T) => (comparable ? v : null);
+
+  const contacts = (e: Counts) => (e.whatsapp_click || 0) + (e.form_submit || 0);
+  const perVisit = (views: number, uv: number) => (uv > 0 ? views / uv : 0);
 
   return {
-    visitors: data.reduce((a, d) => a + d.uv, 0),
-    pageViews: sum(pv),
+    visitors: current.uniques,
+    visitorsChange: pct(current.uniques, prev(previous.uniques)),
+    pageViews,
+    pageViewsChange: pct(pageViews, prev(prevPageViews)),
+    pagesPerVisit: perVisit(pageViews, current.uniques),
+    pagesPerVisitChange: pct(
+      perVisit(pageViews, current.uniques),
+      prev(perVisit(prevPageViews, previous.uniques))
+    ),
+    contacts: contacts(events),
+    contactsChange: pct(contacts(events), prev(contacts(prevEvents))),
+    comparable,
     topPages: top(pv, 7).map(([path, views]) => ({ path, views })),
     countries: top(merge(data.map((d) => d.country)), 6).map(
       ([country, visitors]) => ({ country, visitors })
@@ -212,10 +258,13 @@ export async function getDashboardData(redis: Redis, days = 30) {
       device,
       percentage: Math.round((count / totalDevices) * 100),
     })),
-    events: Object.entries(merge(data.map((d) => d.event))).map(
-      ([name, count]) => ({ name, count })
-    ),
-    traffic: data.map((d) => ({
+    // Siempre los cuatro eventos, aunque alguno esté en cero.
+    events: EVENT_NAMES.map((name) => ({
+      name,
+      count: events[name] || 0,
+      trend: pct(events[name] || 0, prev(prevEvents[name] || 0)),
+    })),
+    traffic: chartDays.map((d) => ({
       date: new Date(`${d.date}T12:00:00`).toLocaleDateString("es-MX", {
         weekday: "short",
         day: "numeric",

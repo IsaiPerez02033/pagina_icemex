@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Users, Activity, TrendingDown, CheckCircle, TrendingUp, TrendingDown as TrendingDownIcon } from "lucide-react";
+import { Users, Activity, TrendingDown, CheckCircle, Layers, Minus, TrendingUp, TrendingDown as TrendingDownIcon } from "lucide-react";
 import type { MetricCardData } from "@/lib/admin/types";
 
 const iconMap: Record<string, React.ComponentType<{ size?: number }>> = {
@@ -9,11 +9,12 @@ const iconMap: Record<string, React.ComponentType<{ size?: number }>> = {
   activity: Activity as React.ComponentType<{ size?: number }>,
   "trending-down": TrendingDown as React.ComponentType<{ size?: number }>,
   "check-circle": CheckCircle as React.ComponentType<{ size?: number }>,
+  layers: Layers as React.ComponentType<{ size?: number }>,
 };
 
-export default function MetricCard({ label, value, change, icon }: MetricCardData) {
+export default function MetricCard({ label, value, change, icon, changeLabel = "vs ayer" }: MetricCardData) {
   const Icon = (iconMap[icon] || Activity) as React.ComponentType<{ size?: number }>;
-  const isPositive = change > 0;
+  const isPositive = (change ?? 0) > 0;
 
   return (
     <motion.div
@@ -62,16 +63,29 @@ export default function MetricCard({ label, value, change, icon }: MetricCardDat
         </span>
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12 }}>
-        {isPositive ? (
-          <TrendingUp size={14} color="var(--ok)" />
+      <div style={{ display: "flex", alignItems: "center", gap: 4, fontSize: 12, minHeight: 18 }}>
+        {change === null ? (
+          // Aún no hay un periodo anterior completo guardado.
+          <span style={{ color: "var(--text-muted)" }}>Sin comparación todavía</span>
+        ) : change === 0 ? (
+          <>
+            <Minus size={14} color="var(--text-muted)" />
+            <span style={{ color: "var(--text-muted)", fontWeight: 500 }}>Sin cambio</span>
+            <span style={{ color: "var(--text-muted)" }}>{changeLabel}</span>
+          </>
         ) : (
-          <TrendingDownIcon size={14} color="var(--accent-red)" />
+          <>
+            {isPositive ? (
+              <TrendingUp size={14} color="var(--ok)" />
+            ) : (
+              <TrendingDownIcon size={14} color="var(--accent-red)" />
+            )}
+            <span style={{ color: isPositive ? "var(--ok)" : "var(--accent-red)", fontWeight: 500 }}>
+              {isPositive ? "+" : ""}{change}%
+            </span>
+            <span style={{ color: "var(--text-muted)" }}>{changeLabel}</span>
+          </>
         )}
-        <span style={{ color: isPositive ? "var(--ok)" : "var(--accent-red)", fontWeight: 500 }}>
-          {isPositive ? "+" : ""}{change}%
-        </span>
-        <span style={{ color: "var(--text-muted)" }}>vs ayer</span>
       </div>
     </motion.div>
   );

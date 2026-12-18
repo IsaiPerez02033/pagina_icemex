@@ -3,7 +3,7 @@
 //
 // Setup:
 // 1. Crear OAuth Client ID tipo Desktop en Google Cloud Console
-// 2. Generar refresh token con el script scripts/oauth-token.js
+// 2. Generar refresh token con: node scripts/google-refresh-token.mjs
 // 3. Agregar las 3 vars en Vercel
 
 import { google } from "googleapis";
@@ -40,15 +40,23 @@ export async function getSearchConsoleData(): Promise<{
 
     const searchConsole = google.webmasters({ version: "v3", auth });
 
-    const response = await searchConsole.searchanalytics.query({
-      siteUrl,
-      requestBody: {
-        startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
-        endDate: new Date().toISOString().split("T")[0],
-        dimensions: ["query"],
-        rowLimit: 10,
-      },
-    });
+    const range = {
+      startDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      endDate: new Date().toISOString().split("T")[0],
+    };
+
+    // Dos consultas: las búsquedas principales y, sin dimensiones, el total
+    // del sitio. Sumar solo las búsquedas listadas se queda corto, y promediar
+    // sus CTR no da el CTR real.
+    const [response, totals] = await Promise.all([
+      searchConsole.searchanalytics.query({
+        siteUrl,
+        requestBody: { ...range, dimensions: ["query"], rowLimit: 25 },
+      }),
+      searchConsole.searchanalytics
+        .query({ siteUrl, requestBody: range })
+        .catch(() => null),
+    ]);
 
     const rows = response.data.rows || [];
     const keywords: KeywordResult[] = rows.map((r) => ({
@@ -59,10 +67,25 @@ export async function getSearchConsoleData(): Promise<{
       position: Math.round((r.position || 0) * 10) / 10,
     }));
 
+    const total = totals?.data.rows?.[0];
+    if (total) {
+      return {
+        keywords,
+        totalImpressions: total.impressions || 0,
+        totalClicks: total.clicks || 0,
+        avgCtr: (total.ctr || 0) * 100,
+        avgPosition: total.position || 0,
+      };
+    }
+
+    // Respaldo si la consulta de totales falla: calcular con lo listado.
     const totalImpressions = keywords.reduce((s, k) => s + k.impressions, 0);
     const totalClicks = keywords.reduce((s, k) => s + k.clicks, 0);
-    const avgCtr = keywords.length > 0 ? keywords.reduce((s, k) => s + k.ctr, 0) / keywords.length : 0;
-    const avgPosition = keywords.length > 0 ? keywords.reduce((s, k) => s + k.position, 0) / keywords.length : 0;
+    const avgCtr = totalImpressions > 0 ? (totalClicks / totalImpressions) * 100 : 0;
+    const avgPosition =
+      totalImpressions > 0
+        ? keywords.reduce((s, k) => s + k.position * k.impressions, 0) / totalImpressions
+        : 0;
 
     return { keywords, totalImpressions, totalClicks, avgCtr, avgPosition };
   } catch (e: any) {

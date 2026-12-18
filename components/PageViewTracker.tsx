@@ -13,6 +13,8 @@ export default function PageViewTracker() {
   const pathname = usePathname();
 
   useEffect(() => {
+    // El panel no cuenta como visita: /api/events lo rechazaba con un 400.
+    if (pathname.startsWith("/admin")) return;
     const body = JSON.stringify({ path: pathname });
     if (navigator.sendBeacon) {
       navigator.sendBeacon("/api/events", new Blob([body], { type: "application/json" }));

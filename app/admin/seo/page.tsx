@@ -2,19 +2,24 @@
 
 import { useState, useEffect } from "react";
 import MetricCard from "@/components/dashboard/MetricCard";
-import { getKeywords } from "@/lib/admin/mock-data";
 import type { KeywordData } from "@/lib/admin/types";
 import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+
+interface Unavailable {
+  reason: string;
+  message: string;
+  detail?: string;
+}
 
 export default function SeoPage() {
   const [loading, setLoading] = useState(true);
   const [isRealData, setIsRealData] = useState(false);
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [unavailable, setUnavailable] = useState<Unavailable | null>(null);
   const [totalImpressions, setTotalImpressions] = useState(0);
   const [totalClicks, setTotalClicks] = useState(0);
   const [avgCtr, setAvgCtr] = useState(0);
   const [avgPosition, setAvgPosition] = useState(0);
-  const [keywords, setKeywords] = useState<KeywordData[]>(getKeywords());
+  const [keywords, setKeywords] = useState<KeywordData[]>([]);
 
   useEffect(() => {
     fetch("/api/admin/search-console")
@@ -28,17 +33,16 @@ export default function SeoPage() {
           setAvgPosition(data.avgPosition || 0);
           setKeywords(data.keywords || []);
         } else {
-          setIsRealData(false);
-          setErrorMsg(data?.diagnostics?.scError || data?.diagnostics?.hint || null);
-          const mock = getKeywords();
-          setKeywords(mock);
-          setTotalImpressions(mock.reduce((s, k) => s + k.impressions, 0));
-          setTotalClicks(mock.reduce((s, k) => s + k.clicks, 0));
-          setAvgCtr(mock.length > 0 ? mock.reduce((s, k) => s + k.ctr, 0) / mock.length : 0);
-          setAvgPosition(mock.length > 0 ? mock.reduce((s, k) => s + k.position, 0) / mock.length : 0);
+          setUnavailable({
+            reason: data?.reason || "error",
+            message: data?.message || "No se pudo consultar Google Search Console.",
+            detail: data?.detail,
+          });
         }
       })
-      .catch(() => {})
+      .catch(() =>
+        setUnavailable({ reason: "error", message: "No se pudo consultar Google Search Console." })
+      )
       .finally(() => setLoading(false));
   }, []);
 
@@ -50,63 +54,85 @@ export default function SeoPage() {
           {loading && <Loader2 size={16} style={{ marginLeft: 10, animation: "spin 1s linear infinite", color: "var(--text-muted)", display: "inline-block" }} />}
         </h2>
         <p style={{ color: "var(--text-muted)", fontSize: 13 }}>
-          {isRealData ? "Google Search Console · datos reales" : "Datos simulados"} · keywords, impresiones y posición
+          {loading
+            ? "Consultando Google Search Console"
+            : isRealData
+            ? "Google Search Console · datos reales · últimos 30 días"
+            : "Sin conexión con Google Search Console"}
         </p>
       </div>
 
-      {isRealData ? (
+      {unavailable && (
         <div
           style={{
-            padding: "14px 18px", marginBottom: 24,
-            background: "rgba(34, 197, 94, 0.06)", border: "1px solid rgba(34, 197, 94, 0.2)", borderRadius: 12,
-            display: "flex", alignItems: "center", gap: 10, fontSize: 12, color: "var(--text-muted)",
+            padding: "22px 24px",
+            background: "rgba(var(--card-rgb), 0.6)",
+            border: "1px solid rgba(var(--accent-rgb), 0.35)",
+            borderRadius: 16,
+            maxWidth: 760,
           }}
         >
-          <CheckCircle2 size={16} style={{ color: "var(--ok)", flexShrink: 0 }} />
-          <span>Conectado a Google Search Console · datos de los últimos 30 días.</span>
-        </div>
-      ) : (
-        <div
-          style={{
-            padding: "14px 18px", marginBottom: 24,
-            background: "rgba(var(--accent-rgb), 0.06)", border: "1px solid rgba(var(--line-rgb), 0.15)", borderRadius: 12,
-            display: "flex", alignItems: "center", gap: 10, fontSize: 12, color: "var(--text-muted)",
-          }}
-        >
-          <AlertCircle size={16} style={{ color: "var(--accent-text)", flexShrink: 0 }} />
-          <span>
-            {errorMsg || (
-              <>
-                Datos simulados. Para métricas SEO reales, agrega GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET y GOOGLE_REFRESH_TOKEN en Vercel.
-              </>
-            )}
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
+            <AlertCircle size={18} style={{ color: "var(--accent-red)", flexShrink: 0 }} />
+            <h3 style={{ color: "var(--text-primary)", fontSize: 14, margin: 0 }}>
+              Search Console desconectado
+            </h3>
+          </div>
+          <p style={{ color: "var(--text-primary)", fontSize: 14, lineHeight: 1.6, margin: "0 0 12px" }}>
+            {unavailable.message}
+          </p>
+          {unavailable.reason === "expired" && (
+            <ol style={{ color: "var(--text-muted)", fontSize: 13, lineHeight: 1.8, margin: "0 0 12px", paddingLeft: 20 }}>
+              <li>
+                En Google Cloud Console → Pantalla de consentimiento de OAuth, pasa la app de
+                «Prueba» a «En producción»: en modo prueba la autorización caduca cada 7 días.
+              </li>
+              <li>
+                Genera el token con <code>node scripts/google-refresh-token.mjs</code> (instrucciones
+                dentro del archivo).
+              </li>
+              <li>Guarda el valor como GOOGLE_REFRESH_TOKEN en Vercel y vuelve a desplegar.</li>
+            </ol>
+          )}
+          <p style={{ color: "var(--text-muted)", fontSize: 12, lineHeight: 1.6, margin: 0 }}>
+            No se muestran cifras de ejemplo: aquí solo aparecen datos reales del sitio.
+            {unavailable.detail && <> Detalle técnico: {unavailable.detail}</>}
+          </p>
         </div>
       )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16, marginBottom: 32 }}>
-        <MetricCard label="Impresiones totales" value={totalImpressions.toLocaleString()} change={isRealData ? 0 : 8.5} icon="activity" />
-        <MetricCard label="Clics totales" value={totalClicks.toLocaleString()} change={isRealData ? 0 : 12.3} icon="check-circle" />
-        <MetricCard label="CTR promedio" value={`${avgCtr.toFixed(1)}%`} change={isRealData ? 0 : 2.1} icon="trending-down" />
-        <MetricCard label="Posición media" value={avgPosition.toFixed(1)} change={isRealData ? 0 : -1.2} icon="users" />
-      </div>
-
-      <div style={{ padding: "20px", background: "rgba(var(--card-rgb), 0.6)", border: "1px solid rgba(var(--line-rgb), 0.1)", borderRadius: 16 }}>
-        <h3 style={{ color: "var(--text-primary)", fontSize: 14, marginBottom: 16 }}>Top Keywords</h3>
-        {isRealData && keywords.length === 0 ? (
-          <div style={{ textAlign: "center", padding: "32px 16px" }}>
-            <p style={{ color: "var(--text-muted)", fontSize: 13, lineHeight: 1.7, maxWidth: 440, margin: "0 auto" }}>
-              Aún no hay keywords registradas para <code style={{ color: "var(--accent-text)" }}>icemex.mx</code>.
-              Google Search Console puede tardar de 2 a 4 semanas en mostrar datos de búsqueda después de la indexación inicial.
-              Vuelve a consultar esta sección más adelante.
-            </p>
+      {isRealData && (
+        <>
+          <div
+            style={{
+              padding: "14px 18px", marginBottom: 24,
+              background: "rgba(34, 197, 94, 0.06)", border: "1px solid rgba(34, 197, 94, 0.2)", borderRadius: 12,
+              display: "flex", alignItems: "center", gap: 10, fontSize: 12, color: "var(--text-muted)",
+            }}
+          >
+            <CheckCircle2 size={16} style={{ color: "var(--ok)", flexShrink: 0 }} />
+            <span>Conectado a Google Search Console · totales de todo el sitio.</span>
           </div>
-        ) : (
+
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16, marginBottom: 32 }}>
+            <MetricCard label="Impresiones" value={totalImpressions.toLocaleString("es-MX")} change={null} icon="activity" />
+            <MetricCard label="Clics" value={totalClicks.toLocaleString("es-MX")} change={null} icon="check-circle" />
+            <MetricCard label="CTR" value={`${avgCtr.toFixed(1)}%`} change={null} icon="layers" />
+            <MetricCard label="Posición media" value={avgPosition.toFixed(1)} change={null} icon="users" />
+          </div>
+
+          <div style={{ padding: "20px", background: "rgba(var(--card-rgb), 0.6)", border: "1px solid rgba(var(--line-rgb), 0.1)", borderRadius: 16 }}>
+            <h3 style={{ color: "var(--text-primary)", fontSize: 14, marginBottom: 16 }}>Búsquedas principales</h3>
+            {keywords.length === 0 ? (
+              <p style={{ color: "var(--text-muted)", fontSize: 13, lineHeight: 1.7, maxWidth: 480, margin: 0 }}>
+                Aún no hay búsquedas registradas para icemex.mx en los últimos 30 días.
+              </p>
+            ) : (
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse" }}>
               <thead>
                 <tr>
-                  {["Keyword", "Impresiones", "Clics", "CTR", "Posición"].map((h) => (
+                  {["Búsqueda", "Impresiones", "Clics", "CTR", "Posición"].map((h) => (
                     <th key={h} style={{ textAlign: "left", padding: "10px 12px", fontSize: 10, color: "var(--text-muted)", letterSpacing: "0.1em", textTransform: "uppercase", fontWeight: 500, borderBottom: "1px solid rgba(var(--line-rgb), 0.08)" }}>{h}</th>
                   ))}
                 </tr>
@@ -126,8 +152,10 @@ export default function SeoPage() {
               </tbody>
             </table>
           </div>
-        )}
-      </div>
+            )}
+          </div>
+        </>
+      )}
 
       <style dangerouslySetInnerHTML={{ __html: "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}" }} />
     </div>

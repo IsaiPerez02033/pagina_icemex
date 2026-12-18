@@ -4,6 +4,30 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Check, X, Loader2, AlertTriangle } from "lucide-react";
 
+type Status = "ok" | "warn" | "error" | "skipped";
+
+const TONE: Record<Status, { label: string; color: string; bg: string; border: string }> = {
+  ok: { label: "Correcto", color: "var(--ok)", bg: "rgba(34,197,94,0.1)", border: "rgba(34,197,94,0.3)" },
+  error: {
+    label: "Error",
+    color: "var(--accent-red)",
+    bg: "rgba(var(--accent-rgb), 0.1)",
+    border: "rgba(var(--accent-rgb), 0.4)",
+  },
+  warn: {
+    label: "Atención",
+    color: "var(--accent-orange)",
+    bg: "rgba(238,126,11,0.12)",
+    border: "rgba(238,126,11,0.4)",
+  },
+  skipped: {
+    label: "Sin configurar",
+    color: "var(--text-muted)",
+    bg: "rgba(var(--line-rgb), 0.08)",
+    border: "rgba(var(--line-rgb), 0.15)",
+  },
+};
+
 export default function DiagnosticsPage() {
   const [loading, setLoading] = useState(true);
   const [data, setData] = useState<any>(null);
@@ -48,18 +72,20 @@ export default function DiagnosticsPage() {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
+                  gap: 12,
+                  flexWrap: "wrap",
                   padding: "10px 16px",
                   background: "rgba(var(--card-rgb), 0.6)",
                   borderRadius: 10,
                   border: "1px solid rgba(var(--line-rgb), 0.1)",
                 }}
               >
-                <span style={{ color: "var(--text-primary)", fontSize: 13, fontFamily: "monospace" }}>{key}</span>
+                <span style={{ color: "var(--text-primary)", fontSize: 13 }}>{key}</span>
                 <span
                   style={{
                     color: String(value).includes("FALTA") ? "var(--accent-red)" : "var(--ok)",
                     fontSize: 12,
-                    fontFamily: "monospace",
+                    fontWeight: 600,
                   }}
                 >
                   {String(value)}
@@ -69,90 +95,63 @@ export default function DiagnosticsPage() {
         </div>
       </section>
 
-      {/* Connection tests */}
+      {/* Pruebas de conexión */}
       <section>
         <h3 style={{ color: "var(--accent-text)", fontSize: 13, marginBottom: 16 }}>
           Pruebas de conexión
         </h3>
         <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-          {data?.results &&
-            Object.entries(data.results).map(([name, result]: any) => (
+          {(data?.checks ?? []).map((c: { name: string; status: Status; message: string }) => {
+            const tone = TONE[c.status];
+            return (
               <motion.div
-                key={name}
+                key={c.name}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 style={{
                   padding: "16px",
                   background: "rgba(var(--card-rgb), 0.6)",
                   borderRadius: 12,
-                  border: `1px solid ${
-                    result.status === "ok"
-                      ? "rgba(34,197,94,0.3)"
-                      : result.status === "error"
-                      ? "rgba(var(--accent-red), 0.3)"
-                      : "rgba(var(--line-rgb), 0.15)"
-                  }`,
+                  border: `1px solid ${tone.border}`,
                 }}
               >
-                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
-                  {result.status === "ok" ? (
+                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6, flexWrap: "wrap" }}>
+                  {c.status === "ok" ? (
                     <Check size={16} color="var(--ok)" />
-                  ) : result.status === "error" ? (
+                  ) : c.status === "error" ? (
                     <X size={16} color="var(--accent-red)" />
+                  ) : c.status === "warn" ? (
+                    <AlertTriangle size={16} color="var(--accent-orange)" />
                   ) : (
                     <AlertTriangle size={16} color="var(--text-muted)" />
                   )}
-                  <span
-                    style={{
-                      color: "var(--text-primary)",
-                      fontSize: 14,
-                      fontWeight: 500,
-                      textTransform: "capitalize",
-                    }}
-                  >
-                    {name}
-                  </span>
+                  <span style={{ color: "var(--text-primary)", fontSize: 14, fontWeight: 600 }}>{c.name}</span>
                   <span
                     style={{
                       fontSize: 10,
+                      fontWeight: 700,
                       padding: "2px 8px",
                       borderRadius: 99,
-                      color: result.status === "ok" ? "var(--ok)" : result.status === "error" ? "var(--accent-red)" : "var(--text-muted)",
-                      background: result.status === "ok" ? "rgba(34,197,94,0.1)" : result.status === "error" ? "rgba(var(--accent-red), 0.1)" : "rgba(var(--accent-rgb), 0.1)",
-                      letterSpacing: "0.06em",
+                      color: tone.color,
+                      background: tone.bg,
+                      letterSpacing: "0.08em",
                       textTransform: "uppercase",
                     }}
                   >
-                    {result.status}
+                    {tone.label}
                   </span>
                 </div>
-                <p style={{ color: "var(--text-muted)", fontSize: 12, lineHeight: 1.6, margin: 0 }}>
-                  {result.message}
-                </p>
+                <p style={{ color: "var(--text-muted)", fontSize: 12, lineHeight: 1.6, margin: 0 }}>{c.message}</p>
               </motion.div>
-            ))}
+            );
+          })}
         </div>
       </section>
 
-      {/* Instructions */}
-      <section
-        style={{
-          marginTop: 40,
-          padding: 24,
-          background: "rgba(var(--card-rgb), 0.6)",
-          borderRadius: 16,
-          border: "1px solid rgba(var(--line-rgb), 0.12)",
-        }}
-      >
-        <h3 style={{ color: "var(--text-primary)", fontSize: 16, marginBottom: 16 }}>
-          ¿Qué hacer si algo falla?
-        </h3>
-        <ul style={{ color: "var(--text-muted)", fontSize: 13, lineHeight: 2, paddingLeft: 20 }}>
-          <li><strong>Vercel Analytics:</strong> Necesitas VERCEL_API_TOKEN (crear en Settings → Tokens), VERCEL_PROJECT_ID y VERCEL_TEAM_ID en Vercel env vars.</li>
-          <li><strong>Upstash KV:</strong> Necesitas KV_REST_API_URL y KV_REST_API_TOKEN. Se obtienen desde <a href="https://console.upstash.com" target="_blank" style={{color:"var(--accent-text)"}}>console.upstash.com</a> → tu base de datos → REST API.</li>
-          <li><strong>Google Analytics:</strong> el ID de medición está fijo en lib/ga.ts (G-HMWBPN526M, cuenta icemexjorobas@gmail.com).</li>
-        </ul>
-      </section>
+      <p style={{ color: "var(--text-muted)", fontSize: 12, lineHeight: 1.7, marginTop: 32 }}>
+        Las variables se cambian en Vercel → Settings → Environment Variables y aplican al siguiente
+        despliegue. Por seguridad aquí solo se indica si existen, nunca su valor.
+      </p>
     </div>
   );
 }

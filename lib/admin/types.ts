@@ -1,8 +1,11 @@
 export interface MetricCardData {
   label: string;
   value: string;
-  change: number;
+  /** Cambio en %; null = sin periodo anterior con qué comparar. */
+  change: number | null;
   icon: string;
+  /** Contra qué se compara ("vs ayer", "vs 7 días previos"…). */
+  changeLabel?: string;
 }
 
 export interface TrafficPoint {
@@ -19,8 +22,9 @@ export interface DeviceData {
 export interface TopPage {
   page: string;
   views: number;
-  avgTime: string;
-  bounceRate: string;
+  // Solo existen en los datos simulados: el sitio no mide tiempo ni rebote.
+  avgTime?: string;
+  bounceRate?: string;
 }
 
 export interface CountryData {
@@ -40,7 +44,7 @@ export interface KeywordData {
 export interface EventData {
   name: string;
   count: number;
-  trend: number;
+  trend: number | null;
 }
 
-export type DateRange = "today" | "7d" | "30d" | "90d";
+export type DateRange = "today" | "7d" | "30d";

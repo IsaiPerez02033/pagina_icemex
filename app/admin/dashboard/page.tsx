@@ -9,22 +9,28 @@ import DeviceChart from "@/components/dashboard/DeviceChart";
 import VisitorsTable from "@/components/dashboard/VisitorsTable";
 import DateRangePicker from "@/components/dashboard/DateRangePicker";
 import { Zap, MessageCircle, FileText, Bot, Loader2 } from "lucide-react";
-import {
-  getDashboardMetrics,
-  getTrafficData,
-  getDeviceData,
-  getTopPages,
-  getEvents,
-  getRealtimeUsers,
-} from "@/lib/admin/mock-data";
-import type { MetricCardData, TrafficPoint, DeviceData, TopPage } from "@/lib/admin/types";
+import type { MetricCardData, TrafficPoint, DeviceData, TopPage, EventData } from "@/lib/admin/types";
 import type { DateRange } from "@/lib/admin/types";
 
-const eventIcons: Record<string, React.ComponentType<{ size?: number }>> = {
-  "WhatsApp clicks": MessageCircle as React.ComponentType<{ size?: number }>,
-  "Formularios enviados": Zap as React.ComponentType<{ size?: number }>,
-  "Catálogo PDF descargado": FileText as React.ComponentType<{ size?: number }>,
-  "Chatbot conversaciones": Bot as React.ComponentType<{ size?: number }>,
+type IconType = React.ComponentType<{ size?: number }>;
+
+// Los eventos llegan con su clave; aquí se les pone nombre e icono. Las claves
+// en español son las de los datos simulados (sin Redis, en desarrollo).
+const EVENTS: Record<string, { label: string; icon: IconType }> = {
+  whatsapp_click: { label: "Clics a WhatsApp", icon: MessageCircle as IconType },
+  form_submit: { label: "Formularios enviados", icon: Zap as IconType },
+  pdf_download: { label: "Catálogos descargados", icon: FileText as IconType },
+  chatbot_conversation: { label: "Conversaciones con el chatbot", icon: Bot as IconType },
+  "WhatsApp clicks": { label: "Clics a WhatsApp", icon: MessageCircle as IconType },
+  "Formularios enviados": { label: "Formularios enviados", icon: Zap as IconType },
+  "Catálogo PDF descargado": { label: "Catálogos descargados", icon: FileText as IconType },
+  "Chatbot conversaciones": { label: "Conversaciones con el chatbot", icon: Bot as IconType },
+};
+
+const RANGE_TEXT: Record<DateRange, string> = {
+  today: "hoy",
+  "7d": "últimos 7 días",
+  "30d": "últimos 30 días",
 };
 
 export default function DashboardPage() {
@@ -34,30 +40,24 @@ export default function DashboardPage() {
   const [ga4Id, setGa4Id] = useState<string | null>(null);
   const [kvErrorMsg, setKvErrorMsg] = useState<string | null>(null);
 
-  const [metrics, setMetrics] = useState<MetricCardData[]>(getDashboardMetrics());
-  const [traffic, setTraffic] = useState<TrafficPoint[]>(getTrafficData(30));
-  const [devices, setDevices] = useState<DeviceData[]>(getDeviceData());
-  const [pages, setPages] = useState<TopPage[]>(getTopPages());
-  const [events, setEvents] = useState(getEvents());
-  // El valor simulado es aleatorio: se asigna ya en el cliente para que el
-  // HTML del servidor y el del navegador coincidan (evita error de hidratación).
+  // Se empieza vacío: mostrar cifras simuladas mientras carga hacía pasar
+  // números falsos por reales durante un instante.
+  const [metrics, setMetrics] = useState<MetricCardData[]>([]);
+  const [traffic, setTraffic] = useState<TrafficPoint[]>([]);
+  const [devices, setDevices] = useState<DeviceData[]>([]);
+  const [pages, setPages] = useState<TopPage[]>([]);
+  const [events, setEvents] = useState<EventData[]>([]);
   const [realtime, setRealtime] = useState(0);
 
-  // Client-side page view counter (localStorage)
-  const [localViews, setLocalViews] = useState(0);
-
   useEffect(() => {
-    // Contador local de visitas al dashboard
-    const key = "icemex_admin_visits";
-    const current = parseInt(localStorage.getItem(key) || "0") + 1;
-    localStorage.setItem(key, current.toString());
-    setLocalViews(current);
-    setRealtime(getRealtimeUsers());
+    let cancelled = false;
+    setLoading(true);
 
     // Fetch del API
-    fetch("/api/admin/analytics")
+    fetch(`/api/admin/analytics?range=${range}`)
       .then((res) => res.json())
       .then((data) => {
+        if (cancelled) return;
         if (data?.source === "kv") {
           setDataSource("kv");
         } else if (data?.source === "kv_error") {
@@ -73,8 +73,14 @@ export default function DashboardPage() {
         if (typeof data.realtime === "number") setRealtime(data.realtime);
       })
       .catch(() => {})
-      .finally(() => setLoading(false));
-  }, []);
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [range]);
 
   return (
     <div style={{ maxWidth: 1400 }}>
@@ -95,12 +101,14 @@ export default function DashboardPage() {
             )}
           </h2>
           <p style={{ color: "var(--text-muted)", fontSize: 13, letterSpacing: "0.04em" }}>
-            {dataSource === "kv"
+            {loading && metrics.length === 0
+              ? "Cargando"
+              : dataSource === "kv"
               ? "Datos reales"
               : dataSource === "kv_error"
-              ? `KV error${kvErrorMsg ? " — " + kvErrorMsg : ""}`
+              ? `No se pudo leer la base de datos${kvErrorMsg ? " — " + kvErrorMsg : ""}; se muestran datos simulados`
               : "Datos simulados"}{" "}
-            · {range === "today" ? "hoy" : `últimos ${range === "7d" ? "7" : range === "30d" ? "30" : "90"} días`}
+            · {RANGE_TEXT[range]}
             {ga4Id && (
               <>
                 {" · "}
@@ -163,7 +171,7 @@ export default function DashboardPage() {
         }}
       >
         {events.map((e) => {
-          const Icon = eventIcons[e.name] || Zap;
+          const Icon = EVENTS[e.name]?.icon || (Zap as IconType);
           return (
             <div
               key={e.name}
@@ -194,30 +202,21 @@ export default function DashboardPage() {
               </div>
               <div>
                 <span
-                  style={{
-                    fontSize: 20,
-                    color: "var(--text-primary)",
-                    fontWeight: 400,
-                    fontVariantNumeric: "tabular-nums",
-                    display: "block",
-                    lineHeight: 1,
-                    marginBottom: 4,
-                  }}
+                  className="t-num"
+                  style={{ fontSize: 20, color: "var(--text-primary)", display: "block", marginBottom: 6 }}
                 >
-                  {e.count.toLocaleString()}
+                  {e.count.toLocaleString("es-MX")}
                 </span>
-                <span
-                  style={{
-                    fontSize: 11,
-                    color: "var(--text-muted)",
-                    letterSpacing: "0.06em",
-                  }}
-                >
-                  {e.name}
-                  {" · "}
-                  <span style={{ color: e.trend > 0 ? "var(--ok)" : "var(--accent-red)" }}>
-                    {e.trend > 0 ? "+" : ""}{e.trend}%
-                  </span>
+                <span style={{ fontSize: 11, color: "var(--text-muted)", letterSpacing: "0.04em" }}>
+                  {EVENTS[e.name]?.label || e.name}
+                  {e.trend !== null && e.trend !== 0 && (
+                    <>
+                      {" · "}
+                      <span style={{ color: e.trend > 0 ? "var(--ok)" : "var(--accent-red)" }}>
+                        {e.trend > 0 ? "+" : ""}{e.trend}%
+                      </span>
+                    </>
+                  )}
                 </span>
               </div>
             </div>
@@ -261,8 +260,8 @@ export default function DashboardPage() {
                 width: 10,
                 height: 10,
                 borderRadius: "50%",
-                background: "#22c55e",
-                boxShadow: "0 0 8px #22c55e",
+                background: "var(--ok)",
+                boxShadow: "0 0 8px var(--ok)",
                 animation: "pulse-green 2s ease-in-out infinite",
               }}
             />
@@ -282,7 +281,7 @@ export default function DashboardPage() {
                 textTransform: "uppercase",
               }}
             >
-              Usuarios en tiempo real
+              Visitantes en los últimos 5 min
             </span>
           </div>
         </div>

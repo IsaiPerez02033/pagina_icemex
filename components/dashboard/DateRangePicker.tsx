@@ -6,7 +6,6 @@ const options: { value: DateRange; label: string }[] = [
   { value: "today", label: "Hoy" },
   { value: "7d", label: "7 días" },
   { value: "30d", label: "30 días" },
-  { value: "90d", label: "90 días" },
 ];
 
 export default function DateRangePicker({
